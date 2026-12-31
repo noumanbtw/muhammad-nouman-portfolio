@@ -314,19 +314,3 @@
     gap: 6px;
   }
 }
-
-
-/* The "Powered by Netlify" badge is 64px tall and pinned to the bottom
-   edge, so the sticky bar sits above it and page padding grows to match. */
-@media (max-width: 860px) {
-  :root {
-    --mn-bar-offset: calc(72px + env(safe-area-inset-bottom, 0px));
-  }
-  body {
-    padding-bottom: calc(86px + var(--mn-bar-offset)) !important;
-  }
-  .mn-sticky-bar {
-    bottom: var(--mn-bar-offset);
-    padding: 10px 14px;
-  }
-}
