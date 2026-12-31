@@ -1,0 +1,316 @@
+/* Shared theme-adaptive blocks for expanded App Details, About contact cards,
+   mobile-first >=48px tap targets, and fixed mobile bottom bar (Download + WhatsApp).
+   Colors, borders, and typography adapt via CSS custom properties set per design. */
+
+.mn-beast {
+  margin: 18px 0 20px;
+  padding: 20px 22px;
+  border-radius: var(--mn-r, 14px);
+  background: var(--mn-beast-bg, rgba(200, 255, 46, 0.09));
+  border: var(--mn-beast-border, 1.5px solid currentColor);
+  color: var(--mn-beast-ink, inherit);
+  box-shadow: var(--mn-beast-shadow, none);
+}
+.mn-beast-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: var(--mn-pill-r, 999px);
+  background: var(--mn-accent, #c8ff2e);
+  color: var(--mn-accent-ink, #0d0e0b);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.mn-beast-title {
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.18rem, 2.2vw, 1.58rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+.mn-beast-lead {
+  font-size: 0.92rem;
+  line-height: 1.58;
+  opacity: 0.92;
+  margin: 0 0 14px;
+}
+.mn-beast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  .mn-beast-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.mn-beast-stat {
+  padding: 12px;
+  border-radius: var(--mn-stat-r, 10px);
+  background: var(--mn-stat-bg, rgba(255, 255, 255, 0.06));
+  border: var(--mn-stat-border, 1px solid rgba(128, 128, 128, 0.25));
+}
+.mn-beast-val {
+  display: block;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.12rem, 1.9vw, 1.38rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--mn-val-color, var(--mn-accent, inherit));
+}
+.mn-beast-lbl {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+
+.mn-how {
+  margin: 18px 0 18px;
+  padding-top: 16px;
+  border-top: var(--mn-rule, 1px solid rgba(128, 128, 128, 0.25));
+}
+.mn-how-label {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mn-kicker-color, inherit);
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+.mn-how-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (min-width: 600px) {
+  .mn-how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.mn-step {
+  padding: 13px 14px;
+  border-radius: var(--mn-stat-r, 10px);
+  background: var(--mn-step-bg, rgba(128, 128, 128, 0.08));
+  border: var(--mn-stat-border, 1px solid rgba(128, 128, 128, 0.22));
+}
+.mn-step-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.mn-step-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mn-val-color, var(--mn-accent, inherit));
+}
+.mn-step-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mn-step p {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  opacity: 0.86;
+  margin: 0;
+}
+
+/* === Reference-style About app-builder trio & Contact strip === */
+.mn-about-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+@media (min-width: 680px) {
+  .mn-about-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.mn-pillar {
+  padding: 14px;
+  border-radius: var(--mn-stat-r, 12px);
+  background: var(--mn-pillar-bg, var(--mn-step-bg, rgba(128, 128, 128, 0.08)));
+  border: var(--mn-pillar-border, var(--mn-stat-border, 1px solid rgba(128, 128, 128, 0.25)));
+  color: var(--mn-pillar-ink, inherit);
+}
+.mn-pillar-idx {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--mn-val-color, var(--mn-accent, inherit));
+  margin-bottom: 4px;
+}
+.mn-pillar h4 {
+  font-family: var(--font-display, inherit);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 2px;
+  line-height: 1.2;
+}
+.mn-pillar small {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  opacity: 0.72;
+  margin-bottom: 6px;
+}
+.mn-pillar p {
+  font-size: 0.81rem !important;
+  line-height: 1.48 !important;
+  margin: 0 !important;
+  opacity: 0.88;
+}
+
+.mn-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+.mn-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 18px;
+  border-radius: var(--mn-pill-r, 999px);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: var(--mn-contact-border, 1.5px solid currentColor);
+  background: var(--mn-contact-bg, transparent);
+  color: var(--mn-contact-ink, inherit);
+  overflow-wrap: anywhere;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.mn-contact-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+.mn-contact-btn.is-wa {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+.mn-contact-btn.is-mail {
+  background: var(--mn-accent, #c8ff2e);
+  border-color: var(--mn-accent, #c8ff2e);
+  color: var(--mn-accent-ink, #0d0e0b);
+}
+@media (max-width: 520px) {
+  .mn-contact-row { flex-direction: column; }
+  .mn-contact-btn { width: 100%; }
+}
+
+/* === Fixed Mobile Bottom Bar (Download + WhatsApp) === */
+.mn-sticky-bar {
+  display: none;
+}
+@media (max-width: 860px) {
+  body {
+    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .mn-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 130;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--mn-bar-bg, rgba(16, 19, 14, 0.96));
+    border-top: var(--mn-bar-border, 1px solid rgba(255, 255, 255, 0.16));
+    backdrop-filter: blur(14px);
+    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+  }
+  .mn-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 12px;
+    border-radius: var(--mn-bar-r, 999px);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    white-space: nowrap;
+    border: var(--mn-bar-btn-border, 1.5px solid transparent);
+  }
+  .mn-bar-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .mn-bar-dl {
+    background: var(--mn-bar-dl-bg, #c8ff2e);
+    color: var(--mn-bar-dl-ink, #0b0c0a);
+    border-color: var(--mn-bar-dl-border, transparent);
+  }
+  .mn-bar-wa {
+    background: #15803d;
+    color: #ffffff;
+    border-color: #166534;
+  }
+
+  /* Enforce comfortable Android tap targets (>= 48px) across controls */
+  .btn,
+  .btn-pill,
+  .btn-cyan,
+  .btn-hud,
+  .btn-lux,
+  .btn-quiet,
+  .btn-chrome,
+  .btn-glass,
+  .faq-btn,
+  .menu-toggle,
+  .app-pill a,
+  .dl-card a,
+  .mobile-menu a {
+    min-height: 48px !important;
+  }
+  .menu-toggle {
+    min-width: 48px !important;
+  }
+  .nav-gh, .mh-gh {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .hero-ctas, .hero-actions, .cta-btns, .cta-actions {
+    gap: 10px;
+  }
+  .hero-ctas > a, .hero-actions > a, .cta-btns > a, .cta-actions > a {
+    min-height: 48px;
+  }
+  .site-footer {
+    padding-bottom: 18px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mn-beast {
+    padding: 16px 15px;
+  }
+  .mn-beast-grid {
+    gap: 8px;
+  }
+  .mn-bar-btn {
+    font-size: 0.76rem;
+    gap: 6px;
+  }
+}
