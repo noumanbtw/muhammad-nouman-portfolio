@@ -10,7 +10,7 @@ window.PORTFOLIO_DATA = {
     role: 'Android App Developer',
     roles: ['Android Developer', 'Utility Engineer', 'Offline AI Builder', 'Video Toolmaker'],
     eyebrow: 'Android App Developer · Free Direct APKs',
-    pitch: 'Three focused, ad-free Android apps built for real phones: Caliber (101 tools + a high-speed parallel batch & whole-account video downloader), Pico (100% offline Glass UI AI chat), and ClipPulse (free online Clip Studio using your own Gemini API key). Zero ads, zero trackers, zero forced logins.',
+    pitch: 'Three focused, ad-free Android apps built for real phones: Caliber v11.1 (101 tools + a high-speed parallel batch & whole-account video downloader), Pico (100% offline Glass UI AI chat), and ClipPulse v2.3 (free online Clip Studio using your own Gemini API key). Zero ads, zero trackers, zero forced logins.',
     email: 'noumanbtw@gmail.com',
     whatsappUrl: 'https://wa.me/923363745165',
     whatsappLabel: 'WhatsApp',
@@ -24,9 +24,9 @@ window.PORTFOLIO_DATA = {
     intro: 'Muhammad Nouman is the independent Android app builder behind Caliber, Pico, and ClipPulse — focused on fast, clean, ad-free utilities with zero tracking SDKs and zero forced accounts.',
     detail: 'Each app ships directly as a free APK: Caliber combines 101 functional tools with a smart parallel batch and whole-account downloader, Pico runs local AI offline inside a Glass UI workspace, and ClipPulse turns long videos into vertical shorts online using your own Gemini API key.',
     pillars: [
-      { idx: '01', name: 'Caliber', role: '101 Tools · Downloader', desc: '101 functional tools (most offline) plus a smart parallel batch downloader for tens of videos at once or a whole supported account in one shot.' },
+      { idx: '01', name: 'Caliber', role: 'v11.1 · 101 Tools · Downloader', desc: '101 functional tools (most offline) plus a smart parallel batch downloader for tens of videos at once or a whole supported account in one shot.' },
       { idx: '02', name: 'Pico', role: 'Offline AI · Glass UI', desc: 'On-device llama.cpp chat with 20 verified GGUF presets, persistent local memory, and confirmation-first Whitelisted Agent Tools.' },
-      { idx: '03', name: 'ClipPulse', role: 'Online Video Studio', desc: 'Free vertical clip studio powered online by your own Gemini API key, Android Photo Picker import, presets, and zero trackers.' }
+      { idx: '03', name: 'ClipPulse', role: 'v2.3 · Online Video Studio', desc: 'Free vertical clip studio powered online by your own Gemini API key — now with an embedded yt-dlp link engine, smart face-tracking, auto captions, and zero trackers.' }
     ]
   },
   stats: [
@@ -41,7 +41,7 @@ window.PORTFOLIO_DATA = {
       index: '01',
       name: 'Caliber',
       accentWord: 'beast',
-      category: '101 Tools · Parallel Batch Downloader',
+      category: 'v11.1 · 101 Tools · Parallel Batch Downloader',
       tagline: 'Built like a Swiss Army knife strapped to a jetpack: 101 functional tools plus a Superman-speed parallel downloader that grabs tens of videos at once — or an entire supported account in one shot.',
       summary: 'Meet the flagship of the lineup. Caliber pairs 101 everyday utilities (most running fully offline) with a beast-mode media downloader powered by a live yt-dlp Nightly + aria2c 16× turbo engine. Instead of babying links one by one, queue tens of videos at once or grab a whole supported account in a single pass. Choose Best, 1080p, 720p, 480p, M4A, MP3, or Thumbnail — zero watermarks on supported links, Skip Ads / SponsorBlock, automatic 7-day engine updates, zero ads, zero tracking, and zero login. Actual transfer speed depends on your internet connection and the source server.',
       icon: 'assets/icon-caliber.png',
@@ -50,8 +50,8 @@ window.PORTFOLIO_DATA = {
       screenshotAlt: 'Caliber Android app home screen showing 101 tools studio banner, Beat & Lo-Fi Maker, Voice Studio & FX, search bar, and Photo Enhancer',
       apkUrl: 'https://drive.google.com/file/d/1CNio8nxk4mVp50PsyadhiEx93GMLjAp2/view?usp=drivesdk',
       repoUrl: 'https://github.com/muhammadnoumanfb-create/caliber-app',
-      statusTag: 'Flagship · 101 Tools & Beast Downloader',
-      updateNote: 'Flagship Release: 101 functional tools (most offline) + yt-dlp nightly & aria2c 16× parallel downloader for tens of videos at once or whole supported accounts in one shot, no watermark, Skip Ads / SponsorBlock, and auto-updating engine. Actual speeds depend on your connection and source.',
+      statusTag: 'New · Caliber v11.1 — Studio Creator Edition',
+      updateNote: 'What is new in v11.1: Photo Metadata & EXIF GPS fix — real city/street/country lookup with Open in Maps — on top of Auto Captions Studio (12 styles, RTL Urdu/Arabic), Audio Pro noise/vocal remover, Video Compressor, Document Scanner PDF, and Photo Privacy Blur. Plus 101 functional tools (most offline), yt-dlp nightly & aria2c 16× parallel downloader for tens of videos at once or whole supported accounts in one shot, no watermark, Skip Ads / SponsorBlock, and auto-updating engine. Actual speeds depend on your connection and source.',
       isStar: true,
       beastBadge: 'Faster Than One-by-One Downloading',
       beastHeadline: 'Download TENS of videos at once — or grab a WHOLE ACCOUNT in ONE SHOT.',
@@ -63,6 +63,7 @@ window.PORTFOLIO_DATA = {
         { val: '101', count: 101, label: 'Functional tools in the same clean APK' }
       ],
       specs: [
+        { k: 'Version', v: 'v11.1 · Studio Creator Edition' },
         { k: 'Engine', v: 'yt-dlp nightly · aria2c 16×' },
         { k: 'Toolbox', v: '101 functional tools (most offline)' },
         { k: 'Privacy', v: 'No ads · No tracking · No login' }
@@ -199,15 +200,19 @@ window.PORTFOLIO_DATA = {
       index: '03',
       name: 'ClipPulse',
       accentWord: 'online',
-      category: 'Online Video Studio',
+      category: 'v2.3 · Online Video Studio',
       tagline: 'Turn long videos into sharp, captioned vertical shorts — powered online by your own Gemini API key, totally free, with zero trackers.',
-      summary: 'ClipPulse is a completely free online Clip Studio built around your own Gemini API key — no subscriptions, no paywalls, no tracking SDKs, and no forced accounts. Import MP4, MOV, or MKV footage through Android Photo Picker or paste a link directly, then let the Auto Best Edit Engine handle framing, pacing, zoom punches, SFX, Voice DSP, and readable captions.',
+      summary: 'ClipPulse v2.3 is a completely free online Clip Studio built around your own Gemini API key — no subscriptions, no paywalls, no tracking SDKs, and no forced accounts. Import MP4, MOV, or MKV footage through Android Photo Picker or paste a YouTube, TikTok, Reels, or web link for the embedded yt-dlp + FFmpeg + aria2c engine, then let smart face-tracking, verbatim auto captions in 12+ languages, and the AI Auto-Edit Director handle framing, pacing, zoom punches, SFX, and Voice DSP.',
       icon: 'assets/icon-clippulse.png',
       iconAlt: 'ClipPulse app icon',
       screenshot: 'assets/clippulse-studio.jpg',
       screenshotAlt: 'ClipPulse Android app screenshot — online Clip Studio controls and presets',
-      apkUrl: 'https://drive.google.com/file/d/1Dfb9XBuzzvCgj1dIjManxdREDl84Iye2/view',
+      apkUrl: 'https://drive.google.com/file/d/1tL92G0QT2xVMk1FuO14Qr1oiFOJ903iY/view?usp=drivesdk',
+      repoUrl: 'https://github.com/muhammadnoumanfb-create/clippulse-app',
+      statusTag: 'New · ClipPulse v2.3 — 30/60 FPS GPU Fix & UI Polish',
+      updateNote: 'What is new in v2.3: 30/60 FPS GPU crash fix and UI polish, on top of 5×–10× smoother active-speaker face-tracking, 30–50% faster clip analysis, embedded yt-dlp + FFmpeg + aria2c 16× link engine with private in-app YouTube login, Gemini multi-model auto-fallback, share-to-ClipPulse, and your Gemini key encrypted on-device (AES-256-GCM). Works online with your own key — free, zero trackers.',
       specs: [
+        { k: 'Version', v: 'v2.3 · GPU Fix & UI Polish' },
         { k: 'Mode', v: 'Online · Your Gemini key' },
         { k: 'Formats', v: 'MP4 · MOV · MKV' },
         { k: 'Privacy', v: 'Free · No trackers' }
@@ -216,7 +221,8 @@ window.PORTFOLIO_DATA = {
         'Bring-your-own Gemini API key — zero subscription or app paywall',
         'Android Photo Picker import (MP4, MOV, MKV) plus Paste Link tab',
         'One-toggle Auto Best Edit Engine with Dual Split vs Face Crop',
-        'Creator Content Presets: Auto Viral, Podcast, and Nature'
+        'Creator Content Presets: Auto Viral, Podcast, and Nature',
+        'v2.3: 30/60 FPS GPU fix, smoother face-tracking, faster analysis'
       ],
       howItWorks: [
         { step: '01', title: 'Add Your Gemini API Key', desc: 'Connect your personal Gemini API key in Settings so ClipPulse runs online under your own quota with zero middleman fees.' },
@@ -312,11 +318,11 @@ window.PORTFOLIO_DATA = {
     },
     {
       q: 'Is ClipPulse offline, and is it free?',
-      a: 'ClipPulse works online and uses your own Gemini API key. The app itself is completely free — zero ads, zero tracking SDKs, and zero forced accounts. (Offline mode applies to most of Caliber’s 101 tools and Pico.)'
+      a: 'ClipPulse v2.3 works online and uses your own Gemini API key. The app itself is completely free — zero ads, zero tracking SDKs, and zero forced accounts. (Offline mode applies to most of Caliber’s 101 tools and Pico.)'
     },
     {
       q: 'Where can I reach Muhammad Nouman or follow updates?',
-      a: 'Email noumanbtw@gmail.com, message directly on WhatsApp (wa.me/923363745165), or follow releases on GitHub at github.com/noumanbtw.'
+      a: 'Email noumanbtw@gmail.com, message directly on WhatsApp (wa.me/923363745165), or follow releases on GitHub at github.com/noumanbtw — Caliber source at github.com/muhammadnoumanfb-create/caliber-app and ClipPulse source at github.com/muhammadnoumanfb-create/clippulse-app.'
     }
   ]
 };
