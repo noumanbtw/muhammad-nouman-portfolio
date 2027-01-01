@@ -48,7 +48,7 @@ window.PORTFOLIO_DATA = {
       iconAlt: 'Caliber app icon',
       screenshot: 'assets/caliber-shot-home.jpg',
       screenshotAlt: 'Caliber Android app home screen showing 101 tools studio banner, Beat & Lo-Fi Maker, Voice Studio & FX, search bar, and Photo Enhancer',
-      apkUrl: 'https://drive.google.com/file/d/1NGgI0xlHhNYc3Lce4AiTuNOc60P_tjoK/view?usp=drivesdk',
+      apkUrl: 'https://drive.google.com/file/d/1CNio8nxk4mVp50PsyadhiEx93GMLjAp2/view?usp=drivesdk',
       repoUrl: 'https://github.com/muhammadnoumanfb-create/caliber-app',
       statusTag: 'Flagship · 101 Tools & Beast Downloader',
       updateNote: 'Flagship Release: 101 functional tools (most offline) + yt-dlp nightly & aria2c 16× parallel downloader for tens of videos at once or whole supported accounts in one shot, no watermark, Skip Ads / SponsorBlock, and auto-updating engine. Actual speeds depend on your connection and source.',
