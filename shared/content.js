@@ -10,7 +10,7 @@ window.PORTFOLIO_DATA = {
     role: 'Android App Developer',
     roles: ['Android Developer', 'Utility Engineer', 'Offline AI Builder', 'Video Toolmaker'],
     eyebrow: 'Android App Developer · Free Direct APKs',
-    pitch: 'Three focused, ad-free Android apps built for real phones: Caliber v11.1 (101 tools + a high-speed parallel batch & whole-account video downloader), Pico (100% offline Glass UI AI chat), and ClipPulse v2.3 (free online Clip Studio using your own Gemini API key). Zero ads, zero trackers, zero forced logins.',
+    pitch: 'Three focused, ad-free Android apps built for real phones: Caliber v11.1 (84 quality tools + a high-speed parallel batch & whole-account video downloader), Pico (100% offline Glass UI AI chat), and ClipPulse v2.3 (free online Clip Studio using your own Gemini API key). Zero ads, zero trackers, zero forced logins.',
     email: 'noumanbtw@gmail.com',
     whatsappUrl: 'https://wa.me/923363745165',
     whatsappLabel: 'WhatsApp',
@@ -22,16 +22,16 @@ window.PORTFOLIO_DATA = {
     kicker: 'About Muhammad Nouman',
     heading: 'Builder of Caliber, Pico, and ClipPulse.',
     intro: 'Muhammad Nouman is the independent Android app builder behind Caliber, Pico, and ClipPulse — focused on fast, clean, ad-free utilities with zero tracking SDKs and zero forced accounts.',
-    detail: 'Each app ships directly as a free APK: Caliber combines 101 functional tools with a smart parallel batch and whole-account downloader, Pico runs local AI offline inside a Glass UI workspace, and ClipPulse turns long videos into vertical shorts online using your own Gemini API key.',
+    detail: 'Each app ships directly as a free APK: Caliber combines 84 quality tools with a smart parallel batch and whole-account downloader, Pico runs local AI offline inside a Glass UI workspace, and ClipPulse turns long videos into vertical shorts online using your own Gemini API key.',
     pillars: [
-      { idx: '01', name: 'Caliber', role: 'v11.1 · 101 Tools · Downloader', desc: '101 functional tools (most offline) plus a smart parallel batch downloader for tens of videos at once or a whole supported account in one shot.' },
+      { idx: '01', name: 'Caliber', role: 'v11.1 · 84 Quality Tools · Downloader', desc: '84 quality tools (most offline) plus a smart parallel batch downloader for tens of videos at once or a whole supported account in one shot.' },
       { idx: '02', name: 'Pico', role: 'Offline AI · Glass UI', desc: 'On-device llama.cpp chat with 20 verified GGUF presets, persistent local memory, and confirmation-first Whitelisted Agent Tools.' },
       { idx: '03', name: 'ClipPulse', role: 'v2.3 · Online Video Studio', desc: 'Free vertical clip studio powered online by your own Gemini API key — now with an embedded yt-dlp link engine, smart face-tracking, auto captions, and zero trackers.' }
     ]
   },
   stats: [
     { value: 3, suffix: '', label: 'Free Android Apps' },
-    { value: 101, suffix: '', label: 'Tools in Caliber' },
+    { value: 84, suffix: '', label: 'Quality Tools in Caliber' },
     { value: 20, suffix: '', label: 'Offline AI Presets (Pico)' },
     { value: 0, suffix: '', label: 'Ads, Trackers or Logins' }
   ],
@@ -41,17 +41,17 @@ window.PORTFOLIO_DATA = {
       index: '01',
       name: 'Caliber',
       accentWord: 'beast',
-      category: 'v11.1 · 101 Tools · Parallel Batch Downloader',
-      tagline: 'Built like a Swiss Army knife strapped to a jetpack: 101 functional tools plus a Superman-speed parallel downloader that grabs tens of videos at once — or an entire supported account in one shot.',
-      summary: 'Meet the flagship of the lineup. Caliber pairs 101 everyday utilities (most running fully offline) with a beast-mode media downloader powered by a live yt-dlp Nightly + aria2c 16× turbo engine. Instead of babying links one by one, queue tens of videos at once or grab a whole supported account in a single pass. Choose Best, 1080p, 720p, 480p, M4A, MP3, or Thumbnail — zero watermarks on supported links, Skip Ads / SponsorBlock, automatic 7-day engine updates, zero ads, zero tracking, and zero login. Actual transfer speed depends on your internet connection and the source server.',
+      category: 'v11.1 · 84 Quality Tools · Parallel Batch Downloader',
+      tagline: 'Built like a Swiss Army knife strapped to a jetpack: 84 quality tools plus a Superman-speed parallel downloader that grabs tens of videos at once — or an entire supported account in one shot.',
+      summary: 'Meet the flagship of the lineup. Caliber pairs 84 quality everyday utilities (most running fully offline) with a beast-mode media downloader powered by a live yt-dlp Nightly + aria2c 16× turbo engine. Instead of babying links one by one, queue tens of videos at once or grab a whole supported account in a single pass. Choose Best, 1080p, 720p, 480p, M4A, MP3, or Thumbnail — zero watermarks on supported links, Skip Ads / SponsorBlock, automatic 7-day engine updates, zero ads, zero tracking, and zero login. Actual transfer speed depends on your internet connection and the source server.',
       icon: 'assets/icon-caliber.png',
       iconAlt: 'Caliber app icon',
-      screenshot: 'assets/caliber-shot-home.jpg',
-      screenshotAlt: 'Caliber Android app home screen showing 101 tools studio banner, Beat & Lo-Fi Maker, Voice Studio & FX, search bar, and Photo Enhancer',
+      screenshot: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/home_studio.png',
+      screenshotAlt: 'Caliber v11.1 home screen showing 84 quality tools studio',
       apkUrl: 'https://drive.google.com/file/d/1CNio8nxk4mVp50PsyadhiEx93GMLjAp2/view?usp=drivesdk',
       repoUrl: 'https://github.com/muhammadnoumanfb-create/caliber-app',
-      statusTag: 'New · Caliber v11.1 — Studio Creator Edition',
-      updateNote: 'What is new in v11.1: Photo Metadata & EXIF GPS fix — real city/street/country lookup with Open in Maps — on top of Auto Captions Studio (12 styles, RTL Urdu/Arabic), Audio Pro noise/vocal remover, Video Compressor, Document Scanner PDF, and Photo Privacy Blur. Plus 101 functional tools (most offline), yt-dlp nightly & aria2c 16× parallel downloader for tens of videos at once or whole supported accounts in one shot, no watermark, Skip Ads / SponsorBlock, and auto-updating engine. Actual speeds depend on your connection and source.',
+      statusTag: 'New · Caliber v11.1 — Creator, Media & Privacy Studio',
+      updateNote: 'Caliber v11.1 — Creator, Media & Privacy Studio: now a focused set of 84 quality tools (most offline). Turbo Media Link Studio with yt-dlp Nightly + FFmpeg + aria2c 16×, up to 3 parallel downloads, whole-account/playlist grabs (10 / 25 / 50 / All + Only New), in-app YouTube login with private on-device cookies, subtitles/transcript-only saves, instant thumbnails, Quick Share presets, home widget, Quick Settings tile, download scheduler, PIN-locked Private Vault and JSON backup. Creator studio adds Auto Captions (12 styles, RTL Urdu/Arabic), Audio Pro noise/vocal/music remover, Video Compressor to exact MB, Document Scanner PDF, Photo Privacy Blur, and EXIF GPS city/street/country with Open in Maps. Zero ads, zero tracking, zero login; actual speeds depend on your connection and source.',
       isStar: true,
       beastBadge: 'Faster Than One-by-One Downloading',
       beastHeadline: 'Download TENS of videos at once — or grab a WHOLE ACCOUNT in ONE SHOT.',
@@ -60,71 +60,39 @@ window.PORTFOLIO_DATA = {
         { val: 'Tens', label: 'Videos queued together in a single batch' },
         { val: 'One Shot', label: 'Grab a whole supported account feed' },
         { val: 'Parallel', label: 'Smart multi-file queue (up to 3× Turbo)' },
-        { val: '101', count: 101, label: 'Functional tools in the same clean APK' }
+        { val: '84', count: 84, label: 'Quality tools in the same clean APK' }
       ],
       specs: [
-        { k: 'Version', v: 'v11.1 · Studio Creator Edition' },
+        { k: 'Version', v: 'v11.1 · Creator, Media & Privacy Studio' },
         { k: 'Engine', v: 'yt-dlp nightly · aria2c 16×' },
-        { k: 'Toolbox', v: '101 functional tools (most offline)' },
+        { k: 'Toolbox', v: '84 quality tools (most offline)' },
         { k: 'Privacy', v: 'No ads · No tracking · No login' }
       ],
       highlights: [
         'Download tens of videos at once — a whole batch kicked off in one go',
         'Grab a whole supported account’s videos in one shot, zero manual looping',
         'Smart parallel queue (1× / 2× / 3× Turbo) moves many files side by side',
-        '101 functional tools, SponsorBlock, no-watermark saves, and 7-day auto-updating engine'
+        '84 quality tools, SponsorBlock, no-watermark saves, and 7-day auto-updating engine'
       ],
       howItWorks: [
         { step: '01', title: 'Paste Links or an Account', desc: 'Drop a single clip, paste tens of video links at once, or paste a supported creator profile URL in one shot.' },
         { step: '02', title: 'Pick Quality & Parallel Mode', desc: 'Choose Best, 1080p, 720p, 480p, M4A, MP3, or Thumbnail — and run jobs in parallel at 1×, 2×, or 3× Turbo.' },
         { step: '03', title: 'Clean Output + Skip Ads', desc: 'Save clean, no-watermark files from TikTok and supported apps, auto-named into your chosen folder with WhatsApp Ready & Skip Ads options.' },
-        { step: '04', title: 'Switch to 101 Tools Anytime', desc: 'Jump straight into Beat & Lo-Fi Maker, Voice Studio & FX, Photo Enhancer, Photo Text Editor, search, Saved favorites, and local Vault.' }
+        { step: '04', title: 'Switch to 84 Quality Tools Anytime', desc: 'Jump straight into Beat & Lo-Fi Maker, Voice Studio & FX, Photo Enhancer, Photo Text Editor, search, Saved favorites, and local Vault.' }
       ],
       features: [
         { title: 'Download Tens of Videos at Once', desc: 'Launch an entire batch of tens of videos in one go instead of waiting clip by clip. Actual speed depends on your connection and source.' },
         { title: 'Whole Account in One Shot', desc: 'Paste a supported profile link and queue the whole account’s videos in one shot — no tedious manual copying.' },
         { title: 'yt-dlp + aria2c Parallel Engine', desc: 'Auto-updating yt-dlp Nightly paired with aria2c 16× turbo, 1× / 2× / 3× Turbo concurrency, file-name templates, and custom save folders.' },
         { title: 'TikTok Save, Audio & SponsorBlock', desc: 'Clean no-watermark video (Best to 480p), M4A/MP3 audio, thumbnails, WhatsApp Ready preset, and Skip Ads / SponsorBlock support.' },
-        { title: '101 Functional Tools (Most Offline)', desc: 'Beat & Lo-Fi Maker, Voice Studio & FX, Photo Enhancer, Photo Text Editor, instant search, random dice picker, Saved & Recent, and Vault.' },
+        { title: '84 Quality Tools (Most Offline)', desc: 'Beat & Lo-Fi Maker, Voice Studio & FX, Photo Enhancer, Photo Text Editor, instant search, random dice picker, Saved & Recent, and Vault.' },
         { title: 'Auto Update · Zero Ads · Zero Login', desc: 'Silent 7-day engine auto-updates plus background scheduling tips — with zero ads, zero tracking SDKs, and zero forced accounts.' }
       ],
       crops: [
-        {
-          src: 'assets/caliber-shot-home.jpg',
-          full: 'assets/caliber-shot-home.jpg',
-          label: '01 · Home',
-          title: 'Caliber — 101 Tools Studio Home',
-          caption: 'Studio banner across 13 offline categories, Beat & Lo-Fi Maker, Voice Studio & FX, instant search for 101 tools, random dice button, category filters, Photo Enhancer, and Photo Text Editor.',
-          alt: 'Caliber home screen showing the 101 tools studio banner, featured tools Beat & Lo-Fi Maker and Voice Studio & FX, search bar, and Photo Enhancer utilities',
-          w: 720, h: 1448
-        },
-        {
-          src: 'assets/caliber-shot-engine.jpg',
-          full: 'assets/caliber-shot-engine.jpg',
-          label: '02 · Engine',
-          title: 'Caliber — Parallel Download Engine',
-          caption: 'yt-dlp nightly paired with aria2c 16× turbo, 7-day silent auto-update toggle, 1× / 2× / 3× Turbo parallel downloads, file-name templates, save folders, and background battery settings.',
-          alt: 'Caliber download engine settings showing yt-dlp nightly with aria2c 16x turbo, 7-day auto-update toggle, 3x Turbo parallel download option, filename templates, and save folder picker',
-          w: 720, h: 1448
-        },
-        {
-          src: 'assets/caliber-shot-tiktok.jpg',
-          full: 'assets/caliber-shot-tiktok.jpg',
-          label: '03 · TikTok',
-          title: 'Caliber — Save from TikTok Sheet',
-          caption: 'One-tap format sheet for TikTok saves: Best (Max quality), 1080p Full HD, 720p HD, 480p Small, M4A fast audio, MP3 music, Thumbnail image, WhatsApp Ready, and Skip Ads.',
-          alt: 'Caliber Save from TikTok bottom sheet with video quality choices Best, 1080p, 720p, 480p, audio options M4A and MP3, Thumbnail save, WhatsApp Ready, and Skip Ads buttons',
-          w: 720, h: 1448
-        },
-        {
-          src: 'assets/caliber-shot-saved.jpg',
-          full: 'assets/caliber-shot-saved.jpg',
-          label: '04 · Saved',
-          title: 'Caliber — Saved Favorites & Recent Tools',
-          caption: 'Offline favorites and recently opened tools library — quick access to Media Link Studio, 4K Video Frame Grabber, and any pinned utility across Caliber.',
-          alt: 'Caliber Saved and Recent screen showing offline favorites section and recently opened tools Media Link Studio and 4K Video Frame Grabber',
-          w: 720, h: 1448
-        }
+        { src: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/home_studio.png', full: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/home_studio.png', label: '01 · Home', title: 'Caliber v11.1 — 84 Quality Tools Home', caption: 'New home studio from the Caliber GitHub repo: 84 quality tools across creator, media, PDF, wallpaper and privacy — most fully offline.', alt: 'Caliber v11.1 home screen showing 84 quality tools', w: 720, h: 1448 },
+        { src: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/media_studio.png', full: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/media_studio.png', label: '02 · Media Studio', title: 'Caliber — Media Link Studio Downloader', caption: 'Turbo downloader: yt-dlp Nightly + FFmpeg + aria2c 16×, parallel queue, whole-account and playlist grabs, subtitles and thumbnails.', alt: 'Caliber Media Link Studio downloader screen', w: 720, h: 1448 },
+        { src: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/auto_captions.png', full: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/auto_captions.png', label: '03 · Captions', title: 'Caliber — Auto Captions Studio', caption: 'Multi-language dictation, SRT import, 12 caption presets and RTL Urdu/Arabic overlay burn-in into MP4, fully on-device.', alt: 'Caliber Auto Captions Studio screen', w: 720, h: 1448 },
+        { src: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/audio_pro.png', full: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/audio_pro.png', label: '04 · Audio Pro', title: 'Caliber — Audio Pro & Remover', caption: 'Lossless video-to-audio plus DSP noise remover, vocal remover for karaoke, and music remover for voice-only audio.', alt: 'Caliber Audio Pro and remover screen', w: 720, h: 1448 }
       ]
     },
     {
@@ -306,7 +274,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       q: 'Does Caliber include offline tools and no-watermark downloads?',
-      a: 'Yes! Caliber packs 101 functional tools (most running fully offline) alongside its no-watermark downloader for TikTok and other supported apps, M4A/MP3 audio and thumbnail saves, Skip Ads / SponsorBlock support, and 7-day engine auto updates — all with zero ads, zero tracking, and zero login.'
+      a: 'Yes! Caliber packs 84 quality tools (most running fully offline) alongside its no-watermark downloader for TikTok and other supported apps, M4A/MP3 audio and thumbnail saves, Skip Ads / SponsorBlock support, and 7-day engine auto updates — all with zero ads, zero tracking, and zero login.'
     },
     {
       q: 'Is Pico truly 100% offline?',
@@ -318,7 +286,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       q: 'Is ClipPulse offline, and is it free?',
-      a: 'ClipPulse v2.3 works online and uses your own Gemini API key. The app itself is completely free — zero ads, zero tracking SDKs, and zero forced accounts. (Offline mode applies to most of Caliber’s 101 tools and Pico.)'
+      a: 'ClipPulse v2.3 works online and uses your own Gemini API key. The app itself is completely free — zero ads, zero tracking SDKs, and zero forced accounts. (Offline mode applies to most of Caliber’s 84 quality tools and Pico.)'
     },
     {
       q: 'Where can I reach Muhammad Nouman or follow updates?',
