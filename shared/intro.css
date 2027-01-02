@@ -1,52 +1,78 @@
-/* First-open 3D hero intro overlay — matched to Design 5 Minimal Luxury palette.
-   Zero layout shift, pointer-events: none except Skip button, zero overflow. */
+/* First-open detailed vector hero intro overlay — matched to Design 5 Minimal Luxury palette.
+   Zero external assets, zero layout shift, pointer-events: none except Skip button. */
 .mn-intro {
   position: fixed;
   inset: 0;
   z-index: 9800;
   overflow: hidden;
   pointer-events: none;
-  background: rgba(250, 249, 245, 0.92);
+  background: rgba(250, 249, 245, 0.93);
   backdrop-filter: blur(6px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  padding-bottom: clamp(56px, 11vh, 110px);
-  animation: mnIntroFade 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  padding-bottom: clamp(52px, 10vh, 100px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mn-intro-canvas {
+.mn-intro.is-fading {
+  opacity: 0;
+}
+
+.mn-intro-webs {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
   pointer-events: none;
+  z-index: 1;
+}
+
+.mn-intro-hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(210px, 24vw, 310px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 55% 18%;
+  filter: drop-shadow(0 18px 28px rgba(26, 25, 22, 0.16));
+}
+
+.mn-intro-hero svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .mn-intro-wordmark {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   text-align: center;
   padding: 0 24px;
   opacity: 0;
   transform: translateY(12px);
-  animation: mnIntroWordmark 3.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: mnIntroWordmark 3.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .mn-intro-name {
   display: block;
-  font-family: "Homemade Apple", cursive, serif;
-  font-size: clamp(1.4rem, 4.1vw, 2.45rem);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: clamp(1.75rem, 4.6vw, 3.1rem);
   font-weight: 400;
+  letter-spacing: -0.02em;
   color: #1a1916;
-  line-height: 1.5;
-  text-shadow: 0 2px 18px rgba(250, 249, 245, 0.95);
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgba(250, 249, 245, 0.96);
 }
 
 .mn-intro-name em {
+  font-family: "Homemade Apple", cursive, serif;
   font-style: normal;
+  font-size: 0.9em;
   color: #9a7a50;
 }
 
@@ -90,14 +116,9 @@
   100% { opacity: 0; transform: translateY(-6px); }
 }
 
-@keyframes mnIntroFade {
-  0% { opacity: 1; }
-  84% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
 @media (max-width: 640px) {
   .mn-intro { padding-bottom: 92px; }
+  .mn-intro-hero { width: 196px; }
   .mn-intro-skip { right: 16px; bottom: 20px; min-height: 44px; padding: 0 16px; }
 }
 
