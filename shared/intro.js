@@ -1,15 +1,15 @@
-/* First-open original athletic vector spider-hero intro (Design 5 Minimal Luxury).
-   - Detailed custom inline SVG illustration (~7.5-head athletic crouch/swing pose,
-     muscle cel-shading, crimson/indigo web-pattern suit, sharp eye lenses, bronze chest mark).
-   - Zero external assets or heavy libraries; pure rAF transform + SVG web-line tracking.
-   - Plays once per visitor via localStorage ('mn-intro-seen-v3'); ?intro=1 forces replay.
-   - Skippable via Skip button, Escape key, or tap/click; respects prefers-reduced-motion. */
+/* First-open 3-beat original chibi vector hero intro (Design 5 Minimal Luxury).
+   Beat 1 (0.00-0.28): Original chibi spider-hero hangs upside down from a single web strand, swaying gently.
+   Beat 2 (0.28-0.72): Chibi hero swings on dual webs across a minimal Design 5 city skyline silhouette.
+   Beat 3 (0.72-1.00): Geometric crimson-bronze spider drops down a radial web-burst reveal into the portfolio.
+   Original art only; zero external libraries; pure inline SVG + requestAnimationFrame.
+   Plays once per visitor via localStorage ('mn-intro-seen-v4'); ?intro=1 forces replay. */
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'mn-intro-seen-v3';
-  var DURATION_MS = 3550;
-  var FAILSAFE_MS = 4400;
+  var STORAGE_KEY = 'mn-intro-seen-v4';
+  var DURATION_MS = 4600;
+  var FAILSAFE_MS = 5500;
 
   function safeGet(key) {
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -37,121 +37,160 @@
     return;
   }
 
-  // Detailed athletic ~7.5-head original character in a dynamic crouched aerial swing
-  var HERO_SVG = [
-    '<svg viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Original athletic hero swinging across the screen">',
+  // Beat 1: Original upside-down hanging hero (single vertical strand, diamond-bent legs, hands gripping ankle/strand)
+  var HANG_SVG = [
+    '<svg viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Original chibi hero hanging upside down on a web strand">',
     '  <defs>',
-    '    <linearGradient id="mnRedGrad" x1="0.15" y1="0.05" x2="0.85" y2="0.95">',
-    '      <stop offset="0%" stop-color="#dc2830"/>',
-    '      <stop offset="52%" stop-color="#b81820"/>',
-    '      <stop offset="100%" stop-color="#750c12"/>',
+    '    <linearGradient id="mnHRed" x1="0.1" y1="0.1" x2="0.9" y2="0.9">',
+    '      <stop offset="0%" stop-color="#dc2830"/><stop offset="55%" stop-color="#b61820"/><stop offset="100%" stop-color="#760d13"/>',
     '    </linearGradient>',
-    '    <linearGradient id="mnBlueGrad" x1="0.1" y1="0.1" x2="0.9" y2="0.9">',
-    '      <stop offset="0%" stop-color="#234894"/>',
-    '      <stop offset="55%" stop-color="#173168"/>',
-    '      <stop offset="100%" stop-color="#0c1a3c"/>',
+    '    <linearGradient id="mnHBlue" x1="0.1" y1="0.1" x2="0.9" y2="0.9">',
+    '      <stop offset="0%" stop-color="#244894"/><stop offset="60%" stop-color="#173168"/><stop offset="100%" stop-color="#0c1a3c"/>',
     '    </linearGradient>',
-    '    <linearGradient id="mnBronzeGrad" x1="0" y1="0" x2="1" y2="1">',
-    '      <stop offset="0%" stop-color="#e3c38f"/>',
-    '      <stop offset="55%" stop-color="#b58d52"/>',
-    '      <stop offset="100%" stop-color="#7d5d30"/>',
+    '    <linearGradient id="mnHBronze" x1="0" y1="0" x2="1" y2="1">',
+    '      <stop offset="0%" stop-color="#e3c38f"/><stop offset="100%" stop-color="#8b6938"/>',
     '    </linearGradient>',
-    '    <linearGradient id="mnEyeShade" x1="0" y1="0" x2="0" y2="1">',
-    '      <stop offset="0%" stop-color="#ffffff"/>',
-    '      <stop offset="100%" stop-color="#e7e3da"/>',
-    '    </linearGradient>',
-    '    <clipPath id="mnHeadClip">',
-    '      <path d="M180 76 C198 76, 211 91, 210 112 C209 128, 198 142, 185 144 C172 142, 161 129, 159 112 C158 91, 166 76, 180 76 Z"/>',
-    '    </clipPath>',
-    '    <clipPath id="mnTorsoClip">',
-    '      <path d="M153 142 C168 134, 206 135, 224 148 C232 162, 227 188, 210 202 C192 214, 168 214, 156 198 C144 182, 142 154, 153 142 Z"/>',
+    '    <clipPath id="mnHHeadClip">',
+    '      <ellipse cx="120" cy="222" rx="28" ry="30"/>',
     '    </clipPath>',
     '  </defs>',
-
-    '  <!-- TRAILING LEG (swept back dynamically) -->',
-    '  <g>',
-    '    <path d="M164 212 C142 230, 122 260, 114 292 L134 296 C142 270, 158 248, 178 228 Z" fill="url(#mnBlueGrad)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
-    '    <path d="M114 292 C102 316, 86 334, 68 348 L79 360 C102 344, 122 324, 134 296 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
-    '    <!-- Boot web lines & sole highlight -->',
-    '    <path d="M108 308 L126 314 M94 326 L112 332 M78 342 L94 348" stroke="#220d0e" stroke-width="1.4" opacity="0.7"/>',
-    '    <path d="M68 348 L60 356 L79 360 Z" fill="#8b1016" stroke="#141210" stroke-width="2"/>',
+    '  <!-- Bent knees & red boots at top gripping the strand -->',
+    '  <path d="M112 24 L62 66 L94 94 L118 52 Z" fill="url(#mnHBlue)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
+    '  <path d="M128 24 L178 66 L146 94 L122 52 Z" fill="url(#mnHBlue)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
+    '  <path d="M112 24 L106 42 L120 46 L120 24 Z" fill="url(#mnHRed)" stroke="#141210" stroke-width="2.3" stroke-linejoin="round"/>',
+    '  <path d="M128 24 L134 42 L120 46 L120 24 Z" fill="url(#mnHRed)" stroke="#141210" stroke-width="2.3" stroke-linejoin="round"/>',
+    '  <!-- Inverted compact torso -->',
+    '  <path d="M96 92 C106 82, 134 82, 144 92 L148 158 C134 172, 106 172, 92 158 Z" fill="url(#mnHBlue)" stroke="#141210" stroke-width="2.6" stroke-linejoin="round"/>',
+    '  <path d="M100 110 C112 106, 128 106, 140 110 L144 164 C132 176, 108 176, 96 164 Z" fill="url(#mnHRed)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
+    '  <!-- Original bronze diamond mark on chest -->',
+    '  <path d="M120 128 L126 140 L120 152 L114 140 Z" fill="url(#mnHBronze)" stroke="#141210" stroke-width="1.4"/>',
+    '  <!-- Arms tucked up holding the knees/strand -->',
+    '  <path d="M96 154 C74 136, 74 102, 96 86 L108 96 C92 108, 92 130, 106 144 Z" fill="url(#mnHBlue)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
+    '  <path d="M144 154 C166 136, 166 102, 144 86 L132 96 C148 108, 148 130, 134 144 Z" fill="url(#mnHBlue)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
+    '  <path d="M96 86 L112 72 L120 82 L106 96 Z" fill="url(#mnHRed)" stroke="#141210" stroke-width="2.2" stroke-linejoin="round"/>',
+    '  <path d="M144 86 L128 72 L120 82 L134 96 Z" fill="url(#mnHRed)" stroke="#141210" stroke-width="2.2" stroke-linejoin="round"/>',
+    '  <!-- Chibi inverted head at bottom -->',
+    '  <rect x="112" y="168" width="16" height="24" rx="6" fill="url(#mnHRed)" stroke="#141210" stroke-width="2.2"/>',
+    '  <ellipse cx="120" cy="222" rx="28" ry="30" fill="url(#mnHRed)" stroke="#141210" stroke-width="2.8"/>',
+    '  <g clip-path="url(#mnHHeadClip)" stroke="#240b0d" stroke-width="1.25" opacity="0.68">',
+    '    <path d="M120 222 L120 190 M120 222 L144 200 M120 222 L150 222 M120 222 L144 244 M120 222 L120 254 M120 222 L96 244 M120 222 L90 222 M120 222 L96 200"/>',
+    '    <circle cx="120" cy="222" r="12" fill="none"/><circle cx="120" cy="222" r="22" fill="none"/>',
     '  </g>',
+    '  <!-- Sharp expressive white eyes (inverted) -->',
+    '  <path d="M98 228 C102 216, 113 214, 116 224 C112 232, 103 234, 98 228 Z" fill="#ffffff" stroke="#141210" stroke-width="3" stroke-linejoin="round"/>',
+    '  <path d="M142 228 C138 216, 127 214, 124 224 C128 232, 137 234, 142 228 Z" fill="#ffffff" stroke="#141210" stroke-width="3" stroke-linejoin="round"/>',
+    '</svg>'
+  ].join('');
 
-    '  <!-- OVERHEAD GRIP ARM (reaching up to grip web line 1) -->',
-    '  <g>',
-    '    <!-- Deltoid + Bicep -->',
-    '    <path d="M160 144 C144 134, 138 112, 142 90 L158 84 C162 104, 168 122, 178 134 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
-    '    <!-- Blue inner forearm transition + red gauntlet -->',
-    '    <path d="M142 90 C138 72, 142 54, 149 34 L163 38 C159 56, 158 70, 158 84 Z" fill="url(#mnBlueGrad)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
-    '    <path d="M146 56 L150 32 L164 36 L160 60 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.2" stroke-linejoin="round"/>',
-    '    <!-- Gripping hand -->',
-    '    <path d="M149 32 C148 20, 156 14, 163 18 C168 22, 167 32, 162 36 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.2"/>',
-    '    <path d="M150 44 L162 46 M148 52 L160 54" stroke="#220d0e" stroke-width="1.3" opacity="0.68"/>',
+  // Beat 2: Original chibi swinging hero (large expressive webbed head, compact dynamic body)
+  var CHIBI_SWING_SVG = [
+    '<svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Original chibi hero swinging across a minimal city skyline">',
+    '  <defs>',
+    '    <linearGradient id="mnCRed" x1="0.1" y1="0.1" x2="0.9" y2="0.9">',
+    '      <stop offset="0%" stop-color="#e02c34"/><stop offset="55%" stop-color="#b81820"/><stop offset="100%" stop-color="#750c12"/>',
+    '    </linearGradient>',
+    '    <linearGradient id="mnCBlue" x1="0.1" y1="0.1" x2="0.9" y2="0.9">',
+    '      <stop offset="0%" stop-color="#254c9b"/><stop offset="58%" stop-color="#173168"/><stop offset="100%" stop-color="#0b1838"/>',
+    '    </linearGradient>',
+    '    <linearGradient id="mnCBronze" x1="0" y1="0" x2="1" y2="1">',
+    '      <stop offset="0%" stop-color="#e6c896"/><stop offset="100%" stop-color="#8b6938"/>',
+    '    </linearGradient>',
+    '    <clipPath id="mnCHeadClip">',
+    '      <circle cx="152" cy="118" r="64"/>',
+    '    </clipPath>',
+    '  </defs>',
+    '  <!-- Trailing leg -->',
+    '  <path d="M138 206 C116 226, 98 248, 86 274 L106 280 C118 258, 134 240, 152 222 Z" fill="url(#mnCBlue)" stroke="#141210" stroke-width="2.6" stroke-linejoin="round"/>',
+    '  <path d="M86 274 L74 294 L98 296 L106 280 Z" fill="url(#mnCRed)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
+    '  <!-- Overhead gripping arm -->',
+    '  <path d="M186 176 C204 150, 214 114, 218 76 L236 80 C232 122, 222 158, 202 186 Z" fill="url(#mnCBlue)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
+    '  <path d="M214 96 L218 64 L236 68 L232 100 Z" fill="url(#mnCRed)" stroke="#141210" stroke-width="2.3" stroke-linejoin="round"/>',
+    '  <circle cx="228" cy="60" r="11" fill="url(#mnCRed)" stroke="#141210" stroke-width="2.3"/>',
+    '  <!-- Compact chibi torso -->',
+    '  <path d="M132 168 C154 162, 186 168, 198 186 C202 206, 188 226, 166 230 C144 232, 124 218, 124 196 C124 182, 126 172, 132 168 Z" fill="url(#mnCBlue)" stroke="#141210" stroke-width="2.6"/>',
+    '  <path d="M140 168 C160 164, 184 170, 194 186 C184 202, 158 206, 136 196 C132 184, 134 174, 140 168 Z" fill="url(#mnCRed)" stroke="#141210" stroke-width="2.4"/>',
+    '  <path d="M164 176 L170 186 L164 196 L158 186 Z" fill="url(#mnCBronze)" stroke="#141210" stroke-width="1.3"/>',
+    '  <!-- Tucked lead leg -->',
+    '  <path d="M168 204 C196 202, 224 216, 234 242 L208 254 C196 236, 178 226, 158 222 Z" fill="url(#mnCBlue)" stroke="#141210" stroke-width="2.6" stroke-linejoin="round"/>',
+    '  <path d="M234 242 C244 256, 256 268, 270 278 L250 290 C232 276, 218 262, 208 254 Z" fill="url(#mnCRed)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
+    '  <path d="M222 252 L248 258 M234 266 L258 272" stroke="#240b0d" stroke-width="1.4" opacity="0.68"/>',
+    '  <!-- Forward web-shooting arm -->',
+    '  <path d="M134 182 C110 186, 86 194, 62 204 L70 220 C94 212, 118 206, 140 200 Z" fill="url(#mnCRed)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
+    '  <path d="M62 204 L38 198 L42 208 L56 212 L40 218 L44 226 L70 220 Z" fill="url(#mnCRed)" stroke="#141210" stroke-width="2.2" stroke-linejoin="round"/>',
+    '  <!-- Oversized expressive chibi head -->',
+    '  <circle cx="152" cy="118" r="64" fill="url(#mnCRed)" stroke="#141210" stroke-width="3"/>',
+    '  <g clip-path="url(#mnCHeadClip)" stroke="#240b0d" stroke-width="1.4" opacity="0.72">',
+    '    <path d="M158 118 L152 50 M158 118 L194 60 M158 118 L218 92 M158 118 L218 134 M158 118 L196 172 M158 118 L154 184 M158 118 L112 170 M158 118 L86 138 M158 118 L88 94 M158 118 L116 58"/>',
+    '    <circle cx="158" cy="118" r="18" fill="none"/><circle cx="158" cy="118" r="36" fill="none"/><circle cx="158" cy="118" r="54" fill="none"/>',
     '  </g>',
+    '  <!-- Warm bronze rim highlight on head -->',
+    '  <path d="M110 74 C128 58, 160 54, 184 66" stroke="#f0d7b1" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>',
+    '  <!-- Big expressive white chibi eye lenses with thick dark frames -->',
+    '  <path d="M106 104 C118 96, 144 110, 148 132 C132 138, 108 128, 106 104 Z" fill="#ffffff" stroke="#141210" stroke-width="4.5" stroke-linejoin="round"/>',
+    '  <path d="M206 100 C192 94, 168 110, 166 132 C182 138, 204 126, 206 100 Z" fill="#ffffff" stroke="#141210" stroke-width="4.5" stroke-linejoin="round"/>',
+    '</svg>'
+  ].join('');
 
-    '  <!-- PELVIS & NARROW WAIST (indigo) -->',
-    '  <path d="M156 196 C174 206, 198 206, 212 194 L218 228 C202 242, 172 242, 156 226 Z" fill="url(#mnBlueGrad)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
-    '  <!-- Crimson waist chevron -->',
-    '  <path d="M160 198 Q184 214 210 196" stroke="#c41e26" stroke-width="5" stroke-linecap="round"/>',
-    '  <path d="M160 198 Q184 214 210 196" stroke="#141210" stroke-width="1.4" fill="none"/>',
+  // Beat 2 minimal city skyline silhouette in Design 5 warm alabaster-bronze-stone tones
+  var SKYLINE_SVG = [
+    '<svg viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+    '  <!-- Soft clouds -->',
+    '  <path d="M80 96 H220 C220 82 204 74 190 78 C184 64 162 60 148 70 C134 64 112 72 108 84 C94 82 80 88 80 96 Z" fill="#ebe5d8" opacity="0.8"/>',
+    '  <path d="M1140 84 H1310 C1310 68 1292 60 1276 66 C1268 48 1242 44 1226 58 C1210 50 1184 58 1178 72 C1160 68 1140 74 1140 84 Z" fill="#ebe5d8" opacity="0.8"/>',
+    '  <!-- Distant skyline layer -->',
+    '  <path d="M0 320 V220 H60 V170 H110 V200 H155 V118 H172 V84 H180 V118 H198 V210 H245 V165 H305 V224 H355 V146 H415 V208 H475 V132 H498 V96 H506 V132 H532 V214 H590 V178 H645 V226 H700 V154 H762 V212 H820 V126 H880 V202 H935 V168 H995 V218 H1050 V142 H1112 V206 H1175 V112 H1198 V74 H1206 V112 H1232 V196 H1295 V158 H1355 V210 H1440 V320 Z" fill="#e6dfd0"/>',
+    '  <!-- Foreground architectural skyline -->',
+    '  <path d="M0 320 V248 H42 V192 H96 V242 H142 V154 H204 V252 H260 V198 H326 V248 H382 V176 H440 V256 H510 V188 H566 V244 H622 V168 H686 V250 H748 V192 H804 V246 H862 V164 H926 V252 H984 V186 H1046 V242 H1102 V172 H1164 V248 H1228 V160 H1288 V238 H1350 V194 H1404 V242 H1440 V320 Z" fill="#d7cdba"/>',
+    '  <!-- Subtle bronze architectural trim line -->',
+    '  <line x1="0" y1="319" x2="1440" y2="319" stroke="#9a7a50" stroke-width="2" stroke-opacity="0.35"/>',
+    '</svg>'
+  ].join('');
 
-    '  <!-- LEAD CROUCHED LEG (bent knee tucked dynamically) -->',
-    '  <g>',
-    '    <!-- Sculpted quad -->',
-    '    <path d="M192 222 C216 218, 240 230, 246 254 L222 268 C210 250, 194 242, 180 236 Z" fill="url(#mnBlueGrad)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
-    '    <!-- Quad muscle shading -->',
-    '    <path d="M204 230 C220 232, 232 242, 238 254" stroke="#3662ba" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>',
-    '    <!-- Shin + red athletic boot -->',
-    '    <path d="M246 254 C244 276, 232 294, 214 314 L198 302 C212 284, 218 272, 222 264 Z" fill="url(#mnBlueGrad)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
-    '    <path d="M226 284 C218 302, 206 318, 192 332 L214 342 C228 326, 238 304, 242 286 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
-    '    <path d="M192 332 L182 346 L212 344 L214 342 Z" fill="#9a131a" stroke="#141210" stroke-width="2.2" stroke-linejoin="round"/>',
-    '    <path d="M214 300 L232 306 M204 316 L222 322" stroke="#220d0e" stroke-width="1.4" opacity="0.7"/>',
+  // Beat 3: Radial web-burst backdrop + stylized original crimson-bronze geometric spider
+  var RADIAL_WEB_SVG = [
+    '<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+    '  <g stroke="#2a2218" stroke-linecap="round">',
+    '    <!-- Radial spokes from top-center -->',
+    '    <line x1="600" y1="0" x2="600" y2="900" stroke-width="3.2" stroke-opacity="0.78"/>',
+    '    <line x1="600" y1="0" x2="310" y2="900" stroke-width="2.8" stroke-opacity="0.65"/>',
+    '    <line x1="600" y1="0" x2="890" y2="900" stroke-width="2.8" stroke-opacity="0.65"/>',
+    '    <line x1="600" y1="0" x2="40" y2="760" stroke-width="2.5" stroke-opacity="0.58"/>',
+    '    <line x1="600" y1="0" x2="1160" y2="760" stroke-width="2.5" stroke-opacity="0.58"/>',
+    '    <line x1="600" y1="0" x2="0" y2="360" stroke-width="2.2" stroke-opacity="0.5"/>',
+    '    <line x1="600" y1="0" x2="1200" y2="360" stroke-width="2.2" stroke-opacity="0.5"/>',
+    '    <line x1="600" y1="0" x2="0" y2="120" stroke-width="2" stroke-opacity="0.42"/>',
+    '    <line x1="600" y1="0" x2="1200" y2="120" stroke-width="2" stroke-opacity="0.42"/>',
+    '    <!-- Concentric scalloped web rings -->',
+    '    <path d="M440 32 Q520 74 600 64 Q680 74 760 32" stroke-width="2.4" stroke-opacity="0.62"/>',
+    '    <path d="M310 62 Q455 154 600 138 Q745 154 890 62" stroke-width="2.5" stroke-opacity="0.62"/>',
+    '    <path d="M160 110 Q380 256 600 232 Q820 256 1040 110" stroke-width="2.6" stroke-opacity="0.6"/>',
+    '    <path d="M20 190 Q310 388 600 356 Q890 388 1180 190" stroke-width="2.8" stroke-opacity="0.58"/>',
+    '    <path d="M0 340 Q300 546 600 510 Q900 546 1200 340" stroke-width="3" stroke-opacity="0.54"/>',
     '  </g>',
+    '</svg>'
+  ].join('');
 
-    '  <!-- SCULPTED CHEST & SHOULDERS (tapered V-torso) -->',
-    '  <g>',
-    '    <path d="M153 142 C168 134, 206 135, 224 148 C232 162, 227 188, 210 202 C192 214, 168 214, 156 198 C144 182, 142 154, 153 142 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.6" stroke-linejoin="round"/>',
-    '    <!-- Detailed torso web pattern clipped cleanly -->',
-    '    <g clip-path="url(#mnTorsoClip)" stroke="#240b0d" stroke-width="1.35" opacity="0.72">',
-    '      <path d="M188 135 L184 214 M170 136 L166 210 M208 138 L202 210 M152 146 L154 198 M224 150 L214 202"/>',
-    '      <path d="M142 156 Q186 164 232 156 M142 174 Q186 184 230 174 M148 192 Q186 202 220 192"/>',
-    '    </g>',
-    '    <!-- Pectoral & oblique muscle shading -->',
-    '    <path d="M160 162 C172 172, 186 172, 192 162 C198 172, 212 172, 220 160" stroke="#5e0a0e" stroke-width="2" stroke-linecap="round" opacity="0.6"/>',
-    '    <!-- Warm bronze rim highlight on shoulder/chest edge -->',
-    '    <path d="M158 142 C176 136, 204 137, 220 147" stroke="#f0d7b1" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>',
-    '    <!-- Original bronze geometric diamond-star emblem -->',
-    '    <path d="M189 156 L195 168 L189 182 L183 168 Z" fill="url(#mnBronzeGrad)" stroke="#141210" stroke-width="1.4"/>',
-    '    <path d="M178 164 L189 168 L200 164 M179 174 L189 170 L199 174" stroke="url(#mnBronzeGrad)" stroke-width="2" stroke-linecap="round"/>',
+  var SPIDER_SVG = [
+    '<svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized geometric spider dropping on a web strand">',
+    '  <defs>',
+    '    <linearGradient id="mnSRed" x1="0" y1="0" x2="1" y2="1">',
+    '      <stop offset="0%" stop-color="#dc2830"/><stop offset="100%" stop-color="#8b1016"/>',
+    '    </linearGradient>',
+    '    <linearGradient id="mnSBronze" x1="0" y1="0" x2="1" y2="1">',
+    '      <stop offset="0%" stop-color="#e3c38f"/><stop offset="100%" stop-color="#9a7a50"/>',
+    '    </linearGradient>',
+    '  </defs>',
+    '  <!-- 8 sharp geometric legs -->',
+    '  <g stroke="url(#mnSRed)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">',
+    '    <path d="M68 62 L44 36 L52 14"/><path d="M92 62 L116 36 L108 14"/>',
+    '    <path d="M64 74 L30 62 L16 42"/><path d="M96 74 L130 62 L144 42"/>',
+    '    <path d="M64 88 L32 104 L26 142"/><path d="M96 88 L128 104 L134 142"/>',
+    '    <path d="M70 98 L50 128 L54 166"/><path d="M90 98 L110 128 L106 166"/>',
     '  </g>',
-
-    '  <!-- LEAD SHOOTING ARM (extended forward shooting web line 2) -->',
-    '  <g>',
-    '    <path d="M214 148 C234 144, 254 150, 268 162 L258 178 C242 170, 226 168, 210 166 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.5" stroke-linejoin="round"/>',
-    '    <path d="M268 162 C286 160, 304 158, 322 154 L320 170 C302 174, 282 176, 258 178 Z" fill="url(#mnBlueGrad)" stroke="#141210" stroke-width="2.4" stroke-linejoin="round"/>',
-    '    <!-- Red gauntlet cuff + web-shoot hand (2 fingers extended) -->',
-    '    <path d="M292 159 L322 154 L320 170 L290 174 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.2" stroke-linejoin="round"/>',
-    '    <path d="M321 154 L344 146 L346 153 L328 160 L345 162 L344 168 L320 170 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.1" stroke-linejoin="round"/>',
-    '    <path d="M300 158 L299 173 M311 156 L310 171" stroke="#220d0e" stroke-width="1.35" opacity="0.68"/>',
-    '  </g>',
-
-    '  <!-- NECK & SCULPTED HEAD WITH JAW/CHIN + SHARP WHITE EYE LENSES -->',
-    '  <g>',
-    '    <path d="M174 134 L176 146 L194 146 L194 132 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2"/>',
-    '    <path d="M180 76 C198 76, 211 91, 210 112 C209 128, 198 142, 185 144 C172 142, 161 129, 159 112 C158 91, 166 76, 180 76 Z" fill="url(#mnRedGrad)" stroke="#141210" stroke-width="2.6" stroke-linejoin="round"/>',
-    '    <!-- Radial + concentric mask web pattern -->',
-    '    <g clip-path="url(#mnHeadClip)" stroke="#220b0d" stroke-width="1.2" opacity="0.72">',
-    '      <path d="M188 110 L180 74 M188 110 L199 78 M188 110 L212 96 M188 110 L212 118 M188 110 L200 140 M188 110 L185 146 M188 110 L166 136 M188 110 L156 114 M188 110 L160 90"/>',
-    '      <ellipse cx="188" cy="110" rx="14" ry="16" fill="none"/>',
-    '      <ellipse cx="188" cy="110" rx="25" ry="29" fill="none"/>',
-    '      <ellipse cx="188" cy="110" rx="37" ry="42" fill="none"/>',
-    '    </g>',
-    '    <!-- Crown rim highlight -->',
-    '    <path d="M167 84 C174 78, 188 77, 197 82" stroke="#f0d7b1" stroke-width="2" stroke-linecap="round" opacity="0.65"/>',
-    '    <!-- Expressive sharp swept white eye lenses with thick dark frames -->',
-    '    <path d="M170 100 C176 96, 183 102, 184 111 C179 113, 171 109, 170 100 Z" fill="url(#mnEyeShade)" stroke="#141210" stroke-width="3.2" stroke-linejoin="round"/>',
-    '    <path d="M206 98 C199 95, 191 102, 191 111 C197 113, 205 108, 206 98 Z" fill="url(#mnEyeShade)" stroke="#141210" stroke-width="3.2" stroke-linejoin="round"/>',
-    '  </g>',
+    '  <!-- Faceted abdomen & cephalothorax -->',
+    '  <ellipse cx="80" cy="64" rx="18" ry="22" fill="url(#mnSRed)" stroke="#141210" stroke-width="2.2"/>',
+    '  <circle cx="80" cy="94" r="13" fill="url(#mnSRed)" stroke="#141210" stroke-width="2.2"/>',
+    '  <path d="M80 54 L85 64 L80 74 L75 64 Z" fill="url(#mnSBronze)"/>',
     '</svg>'
   ].join('');
 
@@ -160,13 +199,18 @@
   overlay.className = 'mn-intro';
   overlay.setAttribute('aria-label', 'Intro animation');
   overlay.innerHTML = [
+    '<div class="mn-intro-skyline" id="mn-intro-skyline">' + SKYLINE_SVG + '</div>',
     '<svg class="mn-intro-webs" id="mn-intro-webs" aria-hidden="true">',
     '  <line id="mn-web-1" stroke="#3b3022" stroke-width="2.2" stroke-linecap="round"/>',
     '  <line id="mn-web-2" stroke="#7c613d" stroke-width="2.0" stroke-linecap="round"/>',
     '  <circle id="mn-dot-1" r="4" fill="#9a7a50"/>',
     '  <circle id="mn-dot-2" r="4" fill="#9a7a50"/>',
     '</svg>',
-    '<div class="mn-intro-hero" id="mn-intro-hero">' + HERO_SVG + '</div>',
+    '<div class="mn-intro-radial" id="mn-intro-radial">' + RADIAL_WEB_SVG + '</div>',
+    '<div class="mn-intro-shadow" id="mn-intro-shadow" aria-hidden="true"></div>',
+    '<div class="mn-intro-actor mn-intro-hang" id="mn-intro-hang">' + HANG_SVG + '</div>',
+    '<div class="mn-intro-actor mn-intro-chibi" id="mn-intro-chibi">' + CHIBI_SWING_SVG + '</div>',
+    '<div class="mn-intro-actor mn-intro-spider" id="mn-intro-spider">' + SPIDER_SVG + '</div>',
     '<div class="mn-intro-wordmark" aria-hidden="true">',
     '  <span class="mn-intro-name">It’s Muhammad <em>Nouman</em></span>',
     '</div>',
@@ -175,7 +219,12 @@
 
   document.body.appendChild(overlay);
 
-  var heroEl = document.getElementById('mn-intro-hero');
+  var skylineEl = document.getElementById('mn-intro-skyline');
+  var radialEl = document.getElementById('mn-intro-radial');
+  var shadowEl = document.getElementById('mn-intro-shadow');
+  var hangEl = document.getElementById('mn-intro-hang');
+  var chibiEl = document.getElementById('mn-intro-chibi');
+  var spiderEl = document.getElementById('mn-intro-spider');
   var web1 = document.getElementById('mn-web-1');
   var web2 = document.getElementById('mn-web-2');
   var dot1 = document.getElementById('mn-dot-1');
@@ -192,91 +241,145 @@
     return -(Math.cos(Math.PI * t) - 1) / 2;
   }
 
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
   function lerp(a, b, t) {
     return a + (b - a) * t;
   }
 
-  function smoothstep(edge0, edge1, x) {
-    var t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-    return t * t * (3 - 2 * t);
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function setWeb(line, dot, x1, y1, x2, y2, op) {
+    line.setAttribute('x1', x1.toFixed(1));
+    line.setAttribute('y1', y1.toFixed(1));
+    line.setAttribute('x2', x2.toFixed(1));
+    line.setAttribute('y2', y2.toFixed(1));
+    line.setAttribute('stroke-opacity', op.toFixed(2));
+    dot.setAttribute('cx', x1.toFixed(1));
+    dot.setAttribute('cy', y1.toFixed(1));
+    dot.setAttribute('fill-opacity', op.toFixed(2));
+  }
+
+  function hideWeb(line, dot) {
+    line.setAttribute('stroke-opacity', '0');
+    dot.setAttribute('fill-opacity', '0');
   }
 
   function renderFrame(p) {
-    var clamped = Math.max(0, Math.min(1, p));
+    var t = clamp01(p);
     var vw = Math.max(320, window.innerWidth);
     var vh = Math.max(480, window.innerHeight);
-    var heroW = heroEl.offsetWidth || (vw <= 640 ? 196 : 270);
-    var heroH = heroW * (400 / 360);
 
-    var travel = easeInOutSine(clamped);
-    // Sweep cleanly across the screen from left entry to right exit
-    var x = lerp(-heroW * 0.72, vw + heroW * 0.14, travel);
-    var arc = Math.pow((clamped - 0.48) * 2.02, 2);
-    var baseTop = vw <= 640 ? vh * 0.27 : vh * 0.22;
-    var y = baseTop - (1 - arc) * (vh * 0.03) + arc * (vh * 0.16);
+    // Beat 1: 0.00 -> 0.28 | Beat 2: 0.28 -> 0.72 | Beat 3: 0.72 -> 1.00
+    if (t < 0.28) {
+      var b1 = clamp01(t / 0.28);
+      var dropEase = easeOutCubic(clamp01(b1 / 0.55));
+      var sway = Math.sin(b1 * Math.PI * 2.4) * (1 - b1 * 0.45) * 6;
+      var hangW = hangEl.offsetWidth || (vw <= 640 ? 152 : 200);
+      var hangH = hangW * (280 / 240);
+      var hx = vw * 0.5 - hangW * 0.5;
+      var hy = lerp(-hangH * 0.85, vh * 0.16, dropEase);
+      var fadeOut1 = b1 > 0.82 ? 1 - (b1 - 0.82) / 0.18 : 1;
 
-    var tilt = lerp(-17, 15, travel);
-    var scale = 0.92 + Math.sin(clamped * Math.PI) * 0.16;
+      hangEl.style.opacity = fadeOut1.toFixed(3);
+      hangEl.style.transform = 'translate3d(' + hx.toFixed(1) + 'px, ' + hy.toFixed(1) + 'px, 0) rotate(' + sway.toFixed(2) + 'deg)';
+      shadowEl.style.opacity = (dropEase * fadeOut1 * 0.85).toFixed(3);
 
-    heroEl.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0) rotate(' + tilt.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+      chibiEl.style.opacity = '0';
+      spiderEl.style.opacity = '0';
+      skylineEl.style.opacity = '0';
+      radialEl.style.opacity = '0';
 
-    // Approximate transformed hand coordinates in viewport pixels for exact web lock
-    var rad = tilt * (Math.PI / 180);
-    var cos = Math.cos(rad);
-    var sin = Math.sin(rad);
-    var pivX = heroW * 0.55;
-    var pivY = heroH * 0.18;
+      var anchorTop = { x: vw * 0.5, y: -4 };
+      var gripTop = { x: vw * 0.5 - Math.sin(sway * Math.PI / 180) * (hangH * 0.1), y: hy + hangH * 0.12 };
+      setWeb(web1, dot1, gripTop.x, gripTop.y, anchorTop.x, anchorTop.y, 0.9 * fadeOut1);
+      hideWeb(web2, dot2);
+    } else if (t < 0.72) {
+      var b2 = clamp01((t - 0.28) / 0.44);
+      var skyIn = clamp01(b2 / 0.18);
+      var skyOut = b2 > 0.84 ? 1 - (b2 - 0.84) / 0.16 : 1;
+      var skyOp = skyIn * skyOut;
 
-    function worldPt(ux, uy) {
-      var lx = (ux / 360) * heroW - pivX;
-      var ly = (uy / 400) * heroH - pivY;
-      return {
-        x: x + pivX + (lx * cos - ly * sin) * scale,
-        y: y + pivY + (lx * sin + ly * cos) * scale
-      };
-    }
+      hangEl.style.opacity = '0';
+      shadowEl.style.opacity = '0';
+      spiderEl.style.opacity = '0';
+      radialEl.style.opacity = '0';
 
-    var gripPt = worldPt(156, 20);
-    var shootPt = worldPt(342, 152);
-    var anchorL = { x: vw * 0.18, y: -4 };
-    var anchorR = { x: vw * 0.84, y: -4 };
+      skylineEl.style.opacity = skyOp.toFixed(3);
+      skylineEl.style.transform = 'translate3d(0, ' + lerp(16, 0, skyIn).toFixed(1) + 'px, 0)';
 
-    // Web line 1: top-left anchor -> overhead gripping hand
-    var op1 = clamped < 0.46 ? 0.92 : Math.max(0, 1 - (clamped - 0.46) / 0.15) * 0.92;
-    web1.setAttribute('x1', gripPt.x.toFixed(1));
-    web1.setAttribute('y1', gripPt.y.toFixed(1));
-    web1.setAttribute('x2', anchorL.x.toFixed(1));
-    web1.setAttribute('y2', anchorL.y.toFixed(1));
-    web1.setAttribute('stroke-opacity', op1.toFixed(2));
-    dot1.setAttribute('cx', anchorL.x.toFixed(1));
-    dot1.setAttribute('cy', '6');
-    dot1.setAttribute('fill-opacity', op1.toFixed(2));
+      var chibiW = chibiEl.offsetWidth || (vw <= 640 ? 184 : 250);
+      var chibiH = chibiW;
+      var travel = easeInOutSine(b2);
+      var cx = lerp(-chibiW * 0.7, vw + chibiW * 0.12, travel);
+      var arc = Math.pow((b2 - 0.5) * 2, 2);
+      var baseY = vw <= 640 ? vh * 0.2 : vh * 0.17;
+      var cy = baseY - (1 - arc) * (vh * 0.03) + arc * (vh * 0.14);
+      var tilt = lerp(-15, 14, travel);
+      var scale = 0.92 + Math.sin(b2 * Math.PI) * 0.14;
 
-    // Web line 2: shoots out from lead hand -> top-right anchor mid-flight
-    if (clamped >= 0.28) {
-      var shootT = smoothstep(0.28, 0.39, clamped);
-      var tipX = lerp(shootPt.x, anchorR.x, shootT);
-      var tipY = lerp(shootPt.y, anchorR.y, shootT);
-      var op2 = clamped > 0.84 ? Math.max(0, (1 - clamped) / 0.16) * 0.9 : 0.9;
-      web2.setAttribute('x1', shootPt.x.toFixed(1));
-      web2.setAttribute('y1', shootPt.y.toFixed(1));
-      web2.setAttribute('x2', tipX.toFixed(1));
-      web2.setAttribute('y2', tipY.toFixed(1));
-      web2.setAttribute('stroke-opacity', op2.toFixed(2));
-      dot2.setAttribute('cx', anchorR.x.toFixed(1));
-      dot2.setAttribute('cy', '6');
-      dot2.setAttribute('fill-opacity', (shootT > 0.85 ? op2 : 0).toFixed(2));
+      chibiEl.style.opacity = (skyOp).toFixed(3);
+      chibiEl.style.transform = 'translate3d(' + cx.toFixed(1) + 'px, ' + cy.toFixed(1) + 'px, 0) rotate(' + tilt.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+
+      var rad = tilt * (Math.PI / 180);
+      var cos = Math.cos(rad);
+      var sin = Math.sin(rad);
+      var pivX = chibiW * 0.56;
+      var pivY = chibiH * 0.24;
+
+      function chibiPt(ux, uy) {
+        var lx = (ux / 320) * chibiW - pivX;
+        var ly = (uy / 320) * chibiH - pivY;
+        return {
+          x: cx + pivX + (lx * cos - ly * sin) * scale,
+          y: cy + pivY + (lx * sin + ly * cos) * scale
+        };
+      }
+
+      var topGrip = chibiPt(228, 60);
+      var fwdShoot = chibiPt(42, 208);
+      var anchorL = { x: vw * 0.24, y: -4 };
+      var anchorR = { x: vw * 0.82, y: -4 };
+
+      setWeb(web1, dot1, topGrip.x, topGrip.y, anchorR.x, anchorR.y, 0.9 * skyOp);
+      if (b2 < 0.7) {
+        setWeb(web2, dot2, fwdShoot.x, fwdShoot.y, anchorL.x, anchorL.y, 0.72 * skyOp);
+      } else {
+        hideWeb(web2, dot2);
+      }
     } else {
-      web2.setAttribute('stroke-opacity', '0');
-      dot2.setAttribute('fill-opacity', '0');
-    }
+      var b3 = clamp01((t - 0.72) / 0.28);
+      var radIn = easeOutCubic(clamp01(b3 / 0.35));
+      var radOut = b3 > 0.78 ? 1 - (b3 - 0.78) / 0.22 : 1;
+      var radOp = radIn * radOut;
 
-    if (clamped >= 0.86) {
-      overlay.classList.add('is-fading');
+      hangEl.style.opacity = '0';
+      chibiEl.style.opacity = '0';
+      skylineEl.style.opacity = '0';
+      shadowEl.style.opacity = '0';
+
+      radialEl.style.opacity = radOp.toFixed(3);
+      radialEl.style.transform = 'scale(' + lerp(0.92, 1.08, b3).toFixed(3) + ')';
+
+      var spW = spiderEl.offsetWidth || (vw <= 640 ? 96 : 124);
+      var spH = spW * (180 / 160);
+      var sx = vw * 0.5 - spW * 0.5;
+      var sy = lerp(-spH * 0.4, vw <= 640 ? vh * 0.3 : vh * 0.26, easeOutCubic(clamp01(b3 / 0.7)));
+      var spRot = Math.sin(b3 * Math.PI * 2) * 4;
+
+      spiderEl.style.opacity = radOp.toFixed(3);
+      spiderEl.style.transform = 'translate3d(' + sx.toFixed(1) + 'px, ' + sy.toFixed(1) + 'px, 0) rotate(' + spRot.toFixed(2) + 'deg) scale(' + lerp(0.85, 1.06, b3).toFixed(3) + ')';
+
+      setWeb(web1, dot1, vw * 0.5, sy + spH * 0.28, vw * 0.5, -4, 0.92 * radOp);
+      hideWeb(web2, dot2);
     }
   }
 
-  function cleanup() {
+  function finish(immediate) {
     if (finished) return;
     finished = true;
     safeSet(STORAGE_KEY, '1');
@@ -288,58 +391,75 @@
       clearTimeout(failsafe);
       failsafe = null;
     }
-    document.removeEventListener('keydown', onKey);
-    document.removeEventListener('click', onTapSkip);
-    document.removeEventListener('visibilitychange', onVis);
-    if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    window.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('pointerdown', onPointerDismiss);
+    document.removeEventListener('visibilitychange', onVisibility);
+
+    if (immediate) {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      return;
+    }
+    overlay.classList.add('is-fading');
+    setTimeout(function () {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 460);
   }
 
   function tick(now) {
-    if (finished || paused) return;
-    var p = (now - startTime) / DURATION_MS;
-    renderFrame(p);
-    if (p >= 1) {
-      cleanup();
+    if (finished) return;
+    if (paused) {
+      rafId = requestAnimationFrame(tick);
       return;
     }
-    rafId = requestAnimationFrame(tick);
-  }
+    var elapsed = now - startTime;
+    var p = Math.min(1, elapsed / DURATION_MS);
+    renderFrame(p);
 
-  function onKey(e) {
-    if (e.key === 'Escape') cleanup();
-  }
-
-  function onTapSkip(e) {
-    if (!overlay.parentNode) return;
-    if (e.target && e.target.id === 'mn-intro-skip') return;
-    cleanup();
-  }
-
-  function onVis() {
-    if (finished) return;
-    if (document.hidden) {
-      paused = true;
-      pauseStartedAt = performance.now();
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (p >= 1) {
+      finish(false);
     } else {
-      if (pauseStartedAt) {
-        startTime += performance.now() - pauseStartedAt;
-        pauseStartedAt = 0;
-      }
-      paused = false;
       rafId = requestAnimationFrame(tick);
     }
   }
 
-  var skipBtn = document.getElementById('mn-intro-skip');
-  if (skipBtn) skipBtn.addEventListener('click', cleanup);
-  document.addEventListener('keydown', onKey);
-  setTimeout(function () {
-    if (!finished) document.addEventListener('click', onTapSkip);
-  }, 180);
-  document.addEventListener('visibilitychange', onVis);
-  failsafe = setTimeout(cleanup, FAILSAFE_MS);
+  function onVisibility() {
+    if (document.hidden) {
+      paused = true;
+      pauseStartedAt = performance.now();
+    } else if (paused) {
+      paused = false;
+      if (pauseStartedAt) {
+        startTime += performance.now() - pauseStartedAt;
+        pauseStartedAt = 0;
+      }
+    }
+  }
 
-  renderFrame(0.05);
-  if (!paused) rafId = requestAnimationFrame(tick);
+  function onKeyDown(e) {
+    if (e.key === 'Escape') finish(true);
+  }
+
+  function onPointerDismiss(e) {
+    if (e.target && e.target.id === 'mn-intro-skip') return;
+    finish(false);
+  }
+
+  var skipBtn = document.getElementById('mn-intro-skip');
+  if (skipBtn) {
+    skipBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      finish(true);
+    });
+  }
+
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('pointerdown', onPointerDismiss, { passive: true });
+  document.addEventListener('visibilitychange', onVisibility);
+
+  failsafe = setTimeout(function () {
+    finish(true);
+  }, FAILSAFE_MS);
+
+  renderFrame(0);
+  rafId = requestAnimationFrame(tick);
 })();
