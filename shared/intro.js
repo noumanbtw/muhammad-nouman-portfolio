@@ -7,9 +7,9 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'mn-intro-seen-v5';
-  var DURATION_MS = 2700;
-  var FAILSAFE_MS = 3500;
+  var STORAGE_KEY = 'mn-intro-seen-v6';
+  var DURATION_MS = 1500;
+  var FAILSAFE_MS = 2200;
 
   function safeGet(key) {
     try { return window.localStorage.getItem(key); } catch (e) { return null; }
@@ -121,34 +121,40 @@
 
   function renderFrame(p) {
     var t = clamp01(p);
+    var ms = t * DURATION_MS;
     var vw = Math.max(320, window.innerWidth);
     var vh = Math.max(480, window.innerHeight);
 
-    var radIn = easeOutCubic(clamp01(t / 0.36));
-    var fadeOut = t > 0.82 ? 1 - (t - 0.82) / 0.18 : 1;
+    // 0-350ms: radial web expands quickly; 1260-1500ms: fades out cleanly
+    var radIn = easeOutCubic(clamp01(ms / 350));
+    var fadeOut = ms > 1260 ? 1 - clamp01((ms - 1260) / 240) : 1;
 
     radialEl.style.opacity = (radIn * fadeOut).toFixed(3);
-    radialEl.style.transform = 'scale(' + lerp(0.9, 1.04, easeOutCubic(t)).toFixed(3) + ')';
+    radialEl.style.transform = 'scale(' + lerp(0.88, 1.03, easeOutCubic(clamp01(ms / 900))).toFixed(3) + ')';
 
-    var dropT = easeOutCubic(clamp01((t - 0.04) / 0.58));
-    var sway = Math.sin(t * Math.PI * 3.0) * (1 - clamp01(t / 0.8)) * 4.5;
+    // 150-750ms: fast spider drop with tiny settle bounce (no slow sway)
+    var dropRaw = clamp01((ms - 150) / 600);
+    var dropEase = easeOutCubic(dropRaw);
+    var settleT = clamp01((ms - 750) / 220);
+    var bounce = (ms >= 750 && ms <= 970) ? Math.sin(settleT * Math.PI) * 7 : 0;
+
     var spW = spiderEl.offsetWidth || (vw <= 640 ? 92 : 120);
     var spH = spW * (180 / 160);
-    var sx = vw * 0.5 - spW * 0.5 + sway * 1.4;
+    var sx = vw * 0.5 - spW * 0.5;
     var targetY = vw <= 640 ? vh * 0.32 : vh * 0.28;
-    var sy = lerp(-spH * 0.65, targetY, dropT);
-    var scale = lerp(0.84, 1.02, dropT);
+    var sy = lerp(-spH * 0.65, targetY, dropEase) + bounce;
+    var scale = lerp(0.84, 1.0, dropEase);
 
-    spiderEl.style.opacity = (clamp01(t / 0.12) * fadeOut).toFixed(3);
-    spiderEl.style.transform = 'translate3d(' + sx.toFixed(1) + 'px, ' + sy.toFixed(1) + 'px, 0) rotate(' + sway.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+    spiderEl.style.opacity = (clamp01((ms - 120) / 140) * fadeOut).toFixed(3);
+    spiderEl.style.transform = 'translate3d(' + sx.toFixed(1) + 'px, ' + sy.toFixed(1) + 'px, 0) scale(' + scale.toFixed(3) + ')';
 
-    var attachX = vw * 0.5 + sway * 1.4;
+    var attachX = vw * 0.5;
     var attachY = sy + spH * 0.28;
     strandEl.setAttribute('x1', attachX.toFixed(1));
     strandEl.setAttribute('y1', attachY.toFixed(1));
-    strandEl.setAttribute('x2', (vw * 0.5).toFixed(1));
+    strandEl.setAttribute('x2', attachX.toFixed(1));
     strandEl.setAttribute('y2', '-4');
-    strandEl.setAttribute('stroke-opacity', (0.9 * fadeOut).toFixed(2));
+    strandEl.setAttribute('stroke-opacity', (0.92 * fadeOut).toFixed(2));
 
     dotEl.setAttribute('cx', attachX.toFixed(1));
     dotEl.setAttribute('cy', attachY.toFixed(1));
@@ -178,7 +184,7 @@
     overlay.classList.add('is-fading');
     setTimeout(function () {
       if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-    }, 460);
+    }, 260);
   }
 
   function tick(now) {
