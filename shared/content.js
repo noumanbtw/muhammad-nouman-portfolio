@@ -46,7 +46,7 @@ window.PORTFOLIO_DATA = {
       summary: 'Meet the flagship of the lineup. Caliber pairs 84 quality everyday utilities (most running fully offline) with a beast-mode media downloader powered by a live yt-dlp Nightly + aria2c 16× turbo engine. Instead of babying links one by one, queue tens of videos at once or grab a whole supported account in a single pass. Choose Best, 1080p, 720p, 480p, M4A, MP3, or Thumbnail — zero watermarks on supported links, Skip Ads / SponsorBlock, automatic 7-day engine updates, zero ads, zero tracking, and zero login. Actual transfer speed depends on your internet connection and the source server.',
       icon: 'assets/icon-caliber.png',
       iconAlt: 'Caliber app icon',
-      screenshot: 'https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/home_studio.png',
+      screenshot: 'assets/caliber-shot-home.jpg',
       screenshotAlt: 'Caliber v11.4 home screen showing 84 quality tools studio',
       apkUrl: 'https://drive.google.com/file/d/1MxCOfFxRdY_0n8azItAcBilMPDpQWTCa/view?usp=drivesdk',
       repoUrl: 'https://github.com/muhammadnoumanfb-create/caliber-app',

@@ -12,6 +12,6 @@ Static portfolio website showcasing three free, ad-free, no-tracking Android app
 - WhatsApp: https://wa.me/923363745165
 - GitHub: https://github.com/noumanbtw
 
-## Deployment
+## Design & Deployment
 
-This repository contains pure static files (`index.html` at the root) with self-hosted open-license webfonts under `shared/fonts/` and zero build steps required. Design: **Design B — Editorial Kinetic** (light alabaster broadsheet, oversized kinetic serif headlines, vermilion ink, dual-direction marquee, scroll-shifted display lines, hairline column spreads, zero WebGL/canvas). Ready for Netlify (publish directory: `.`, build command: none) and Cloud Run static serving.
+This repository contains pure static files (`index.html` at the root) with self-hosted open-license webfonts under `shared/fonts/` and zero build steps required. Design: **Design 5 — Minimal Luxury** (pre-Three.js alabaster gallery palette, `Homemade Apple`, `Source Serif 4`, `Fira Sans`, and `Source Code Pro`, zero WebGL/canvas) with a lightweight, skippable first-open inline SVG pendulum intro animation (`shared/intro.js`, `shared/intro.css`, `?intro=1` test override). Ready for Netlify (publish directory: `.`, build command: none) and Cloud Run static serving.
