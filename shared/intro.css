@@ -1,78 +1,28 @@
-/* First-open SVG pendulum swing intro — matched to Design 5 Minimal Luxury palette.
-   Pure CSS transform/opacity only. Zero canvas/WebGL. Zero layout shift. */
+/* First-open 3D hero intro overlay — matched to Design 5 Minimal Luxury palette.
+   Zero layout shift, pointer-events: none except Skip button, zero overflow. */
 .mn-intro {
   position: fixed;
   inset: 0;
   z-index: 9800;
   overflow: hidden;
   pointer-events: none;
-  background: rgba(250, 249, 245, 0.94);
+  background: rgba(250, 249, 245, 0.92);
   backdrop-filter: blur(6px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  animation: mnIntroFadeOut 3.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  justify-content: flex-end;
+  padding-bottom: clamp(56px, 11vh, 110px);
+  animation: mnIntroFade 4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.mn-intro.is-paused,
-.mn-intro.is-paused * {
-  animation-play-state: paused !important;
-}
-
-.mn-intro-stage {
+.mn-intro-canvas {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* Pendulum rig moves cleanly across viewport from left to right */
-.mn-intro-mover {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 118px;
+  width: 100%;
   height: 100%;
-  will-change: transform;
-  transform: translate3d(-120px, 0, 0);
-  animation: mnSwingAcross 2.95s cubic-bezier(0.4, 0.05, 0.25, 1) forwards;
-}
-
-.mn-intro-pendulum {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 118px;
-  margin-left: -59px;
-  transform-origin: 50% 0%;
-  will-change: transform;
-  animation: mnPendulumArc 2.95s ease-in-out forwards;
-}
-
-.mn-intro-web {
   display: block;
-  width: 2px;
-  height: 24vh;
-  max-height: 215px;
-  min-height: 120px;
-  margin: 0 auto;
-  background: linear-gradient(180deg, rgba(154, 122, 80, 0.25) 0%, rgba(154, 122, 80, 0.9) 100%);
-}
-
-.mn-intro-char {
-  display: block;
-  width: 118px;
-  height: 140px;
-  margin-top: -4px;
-  transform-origin: 50% 10%;
-  animation: mnBodySway 1.1s ease-in-out infinite alternate;
-  filter: drop-shadow(0 12px 24px rgba(26, 25, 22, 0.16));
-}
-
-.mn-intro-legs {
-  transform-origin: 60px 84px;
-  animation: mnLegsSway 0.85s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
 .mn-intro-wordmark {
@@ -82,16 +32,17 @@
   padding: 0 24px;
   opacity: 0;
   transform: translateY(12px);
-  animation: mnWordmarkIn 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: mnIntroWordmark 3.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .mn-intro-name {
   display: block;
   font-family: "Homemade Apple", cursive, serif;
-  font-size: clamp(1.45rem, 4.2vw, 2.55rem);
+  font-size: clamp(1.4rem, 4.1vw, 2.45rem);
   font-weight: 400;
   color: #1a1916;
   line-height: 1.5;
+  text-shadow: 0 2px 18px rgba(250, 249, 245, 0.95);
 }
 
 .mn-intro-name em {
@@ -132,48 +83,21 @@
   outline-offset: 3px;
 }
 
-@keyframes mnSwingAcross {
-  0% { transform: translate3d(-120px, 0, 0); }
-  50% { transform: translate3d(calc(50vw - 59px), 0, 0); }
-  100% { transform: translate3d(calc(100vw + 24px), 0, 0); }
-}
-
-@keyframes mnPendulumArc {
-  0% { transform: rotate(-28deg); }
-  25% { transform: rotate(-10deg); }
-  50% { transform: rotate(2deg); }
-  75% { transform: rotate(18deg); }
-  100% { transform: rotate(30deg); }
-}
-
-@keyframes mnBodySway {
-  from { transform: rotate(-5deg); }
-  to { transform: rotate(6deg); }
-}
-
-@keyframes mnLegsSway {
-  from { transform: rotate(5deg); }
-  to { transform: rotate(-7deg); }
-}
-
-@keyframes mnWordmarkIn {
+@keyframes mnIntroWordmark {
   0% { opacity: 0; transform: translateY(14px); }
-  18% { opacity: 1; transform: translateY(0); }
-  76% { opacity: 1; transform: translateY(0); }
+  16% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0; transform: translateY(-6px); }
 }
 
-@keyframes mnIntroFadeOut {
+@keyframes mnIntroFade {
   0% { opacity: 1; }
-  80% { opacity: 1; }
+  84% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @media (max-width: 640px) {
-  .mn-intro-mover { width: 84px; }
-  .mn-intro-pendulum { width: 84px; margin-left: -42px; }
-  .mn-intro-web { height: 28vh; min-height: 118px; max-height: 220px; }
-  .mn-intro-char { width: 84px; height: 100px; }
+  .mn-intro { padding-bottom: 92px; }
   .mn-intro-skip { right: 16px; bottom: 20px; min-height: 44px; padding: 0 16px; }
 }
 
