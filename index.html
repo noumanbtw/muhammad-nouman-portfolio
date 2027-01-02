@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>It's Muhammad Nouman — Android App Developer</title>
   <meta name="description" content="Android app developer behind Caliber (84 quality tools + parallel batch and whole-account downloader), Pico (offline Glass UI AI), and ClipPulse (free online video studio with your own Gemini API key).">
+  <meta name="theme-color" content="#090807">
   <!-- Bump ?v= on every deploy so returning browsers never serve stale CSS/JS -->
-  <link rel="icon" type="image/png" href="assets/icon-caliber.png?v=20261231-6">
+  <link rel="icon" type="image/png" href="assets/icon-caliber.png?v=20270102-2">
   <link rel="preload" href="shared/fonts/HomemadeApple.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="shared/fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="shared/fonts/fonts.css?v=20261231-6">
-  <link rel="stylesheet" href="shared/extras.css?v=20261231-6">
-  <link rel="stylesheet" href="style.css?v=20261231-6">
-  <script src="shared/content.js?v=20270102-1" defer></script>
-  <script src="shared/extras.js?v=20261231-6" defer></script>
-  <script src="shared/motion.js?v=20261231-6" defer></script>
-  <script src="app.js?v=20261231-6" defer></script>
+  <link rel="stylesheet" href="shared/fonts/fonts.css?v=20270102-2">
+  <link rel="stylesheet" href="shared/extras.css?v=20270102-2">
+  <link rel="stylesheet" href="style.css?v=20270102-2">
+  <script src="shared/content.js?v=20270102-2" defer></script>
+  <script src="shared/extras.js?v=20270102-2" defer></script>
+  <script src="shared/motion.js?v=20270102-2" defer></script>
+  <script src="shared/scene3d.js?v=20270102-2" defer></script>
+  <script src="app.js?v=20270102-2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="gold-particles-canvas" class="gold-bg-canvas" aria-hidden="true"></canvas>
   <div class="progress-rail"><div class="progress-fill" data-scroll-progress></div></div>
 
   <header class="site-header" id="top">
@@ -50,7 +53,7 @@
   </header>
 
   <main id="main">
-    <!-- SERENE GALLERY HERO WITH SUBTLE GPU AURA -->
+    <!-- OBSIDIAN & GOLD GALLERY HERO WITH THREE.JS PARTICLES & 3D PHONE SHOWCASE -->
     <section class="hero" data-observe-anim>
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="container hero-inner">
@@ -64,6 +67,35 @@
         <div class="hero-actions hero-rise" style="--sd:2">
           <a class="btn-lux" href="#downloads" data-magnetic="0.18"><span>Explore Releases</span></a>
           <a class="btn-quiet" href="https://github.com/noumanbtw" target="_blank" rel="noopener noreferrer" data-magnetic="0.14">GitHub / noumanbtw ↗</a>
+        </div>
+
+        <!-- 3D Phone Showcase (Three.js WebGL with seamless CSS 3D fallback) -->
+        <div class="hero-3d-stage" id="hero-3d-stage" aria-label="Interactive 3D showcase of Caliber, Pico, and ClipPulse Android apps">
+          <canvas id="hero-3d-phones" class="hero-3d-canvas" aria-hidden="true"></canvas>
+          <div class="css3d-rig" aria-hidden="false">
+            <a href="#pico" class="css3d-phone is-left" aria-label="Explore Pico app">
+              <div class="css3d-shell">
+                <img src="assets/pico-glass-chat.jpg" alt="Pico Glass UI offline AI chat screenshot" width="720" height="1467" loading="eager">
+                <div class="css3d-glare" aria-hidden="true"></div>
+              </div>
+              <span class="css3d-tag">II · Pico</span>
+            </a>
+            <a href="#caliber" class="css3d-phone is-center" aria-label="Explore Caliber flagship app">
+              <div class="css3d-shell">
+                <img src="assets/caliber-shot-home.jpg" alt="Caliber 84 quality tools home screen screenshot" width="720" height="1448" loading="eager">
+                <div class="css3d-glare" aria-hidden="true"></div>
+              </div>
+              <span class="css3d-tag">I · Caliber</span>
+            </a>
+            <a href="#clippulse" class="css3d-phone is-right" aria-label="Explore ClipPulse app">
+              <div class="css3d-shell">
+                <img src="assets/clippulse-studio.jpg" alt="ClipPulse online video studio screenshot" width="640" height="1294" loading="eager">
+                <div class="css3d-glare" aria-hidden="true"></div>
+              </div>
+              <span class="css3d-tag">III · ClipPulse</span>
+            </a>
+          </div>
+          <p class="hero-3d-hint" aria-hidden="true">Move or drag to tilt · Tap an app to explore</p>
         </div>
 
         <div class="pedestal-icons">
