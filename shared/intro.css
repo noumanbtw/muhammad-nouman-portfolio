@@ -1,22 +1,56 @@
-/* First-open black & white radial web spider-drop intro — harmonized to Design 5 Minimal Luxury.
-   Zero external assets, zero layout shift, pointer-events: none except Skip button. */
+/* First-open half-screen (top 50dvh) black & white radial web spider-drop intro — harmonized to Design 5.
+   Lower half of the page stays visible with faint continuing web strands; zero layout shift. */
 .mn-intro {
   position: fixed;
   inset: 0;
   z-index: 9800;
   overflow: hidden;
   pointer-events: none;
-  background: #1a1916;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  padding-bottom: clamp(54px, 11vh, 112px);
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mn-intro.is-fading {
   opacity: 0;
+}
+
+/* Faint continuation of the radial web over/behind the visible lower-half page */
+.mn-intro-lower-web {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transform-origin: 50% 0%;
+  will-change: opacity, transform;
+}
+
+.mn-intro-lower-web svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top 50dvh espresso-black intro panel */
+.mn-intro-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50dvh;
+  max-height: 50vh;
+  overflow: hidden;
+  background: #1a1916;
+  border-bottom: 1px solid rgba(154, 122, 80, 0.45);
+  box-shadow: 0 18px 40px rgba(26, 25, 22, 0.22);
+  pointer-events: auto;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: clamp(18px, 3.6vh, 34px);
 }
 
 .mn-intro-radial {
@@ -50,14 +84,14 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: clamp(92px, 11vw, 134px);
+  width: clamp(62px, 7.2vw, 90px);
   height: auto;
   pointer-events: none;
   z-index: 3;
   transform-origin: 50% 12%;
   will-change: transform, opacity;
   opacity: 0;
-  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
 }
 
 .mn-intro-spider svg {
@@ -70,21 +104,21 @@
   position: relative;
   z-index: 4;
   text-align: center;
-  padding: 0 24px;
+  padding: 0 88px;
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
   animation: mnIntroWordmark 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .mn-intro-name {
   display: block;
   font-family: "Source Serif 4", Georgia, serif;
-  font-size: clamp(1.75rem, 4.5vw, 3.05rem);
+  font-size: clamp(1.3rem, 3.2vw, 2.3rem);
   font-weight: 400;
   letter-spacing: -0.02em;
   color: #faf9f5;
-  line-height: 1.1;
-  text-shadow: 0 2px 24px rgba(26, 25, 22, 0.92);
+  line-height: 1.12;
+  text-shadow: 0 2px 18px rgba(26, 25, 22, 0.92);
 }
 
 .mn-intro-name em {
@@ -95,16 +129,16 @@
 }
 
 .mn-intro-skip {
-  position: fixed;
-  right: 20px;
-  bottom: 24px;
-  z-index: 9802;
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 5;
   pointer-events: auto;
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 1px solid rgba(250, 249, 245, 0.28);
-  background: rgba(26, 25, 22, 0.88);
+  background: rgba(26, 25, 22, 0.9);
   color: #faf9f5;
   font-family: "Source Code Pro", monospace;
   font-size: 11px;
@@ -112,7 +146,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -128,17 +162,30 @@
 }
 
 @keyframes mnIntroWordmark {
-  0% { opacity: 0; transform: translateY(10px); }
-  42% { opacity: 0; transform: translateY(8px); }
+  0% { opacity: 0; transform: translateY(8px); }
+  42% { opacity: 0; transform: translateY(6px); }
   66% { opacity: 1; transform: translateY(0); }
   86% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0; transform: translateY(-4px); }
 }
 
 @media (max-width: 640px) {
-  .mn-intro { padding-bottom: 94px; }
-  .mn-intro-spider { width: 92px; }
-  .mn-intro-skip { right: 16px; bottom: 20px; min-height: 44px; padding: 0 16px; }
+  .mn-intro-panel {
+    padding-bottom: 58px;
+  }
+  .mn-intro-spider {
+    width: 62px;
+  }
+  .mn-intro-wordmark {
+    padding: 0 20px;
+  }
+  .mn-intro-skip {
+    right: 12px;
+    bottom: 10px;
+    min-height: 38px;
+    padding: 0 14px;
+    font-size: 10px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,13 +1,12 @@
-/* First-open black & white radial web spider-drop intro (Design 5 Minimal Luxury).
-   - Deep espresso-black (#1a1916) ground, crisp alabaster (#faf9f5) radial web & geometric spider,
-     sparing #9a7a50 bronze accent on wordmark, melting cleanly into the alabaster portfolio.
-   - Zero external libraries; pure inline SVG + requestAnimationFrame (~2.7s).
-   - Plays once per visitor via localStorage ('mn-intro-seen-v5'); ?intro=1 forces replay.
-   - Skippable via Skip button, Escape key, or tap/click; respects prefers-reduced-motion. */
+/* First-open half-screen (top 50dvh) B&W radial web spider-drop intro (Design 5 Minimal Luxury).
+   - Top 50dvh espresso-black (#1a1916) panel with crisp alabaster (#faf9f5) radial web + spider drop.
+   - Bottom half of page stays visible, with faint continuing espresso/bronze radial web lines over it.
+   - Zero external libraries; pure inline SVG + requestAnimationFrame (~1.5s).
+   - Plays once per visitor via localStorage ('mn-intro-seen-v7'); ?intro=1 forces replay. */
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'mn-intro-seen-v6';
+  var STORAGE_KEY = 'mn-intro-seen-v7';
   var DURATION_MS = 1500;
   var FAILSAFE_MS = 2200;
 
@@ -37,39 +36,51 @@
     return;
   }
 
-  var RADIAL_WEB_SVG = [
-    '<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMin slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+  // Top 50dvh panel crisp white/alabaster radial web (viewBox 1200x450 = exact top half of 1200x900)
+  var TOP_WEB_SVG = [
+    '<svg viewBox="0 0 1200 450" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
     '  <g stroke="#faf9f5" stroke-linecap="round">',
-    '    <!-- Radial spokes from top-center -->',
-    '    <line x1="600" y1="0" x2="600" y2="900" stroke-width="2.6" stroke-opacity="0.72"/>',
-    '    <line x1="600" y1="0" x2="310" y2="900" stroke-width="2.4" stroke-opacity="0.62"/>',
-    '    <line x1="600" y1="0" x2="890" y2="900" stroke-width="2.4" stroke-opacity="0.62"/>',
-    '    <line x1="600" y1="0" x2="40" y2="760" stroke-width="2.2" stroke-opacity="0.54"/>',
-    '    <line x1="600" y1="0" x2="1160" y2="760" stroke-width="2.2" stroke-opacity="0.54"/>',
-    '    <line x1="600" y1="0" x2="0" y2="360" stroke-width="2" stroke-opacity="0.46"/>',
-    '    <line x1="600" y1="0" x2="1200" y2="360" stroke-width="2" stroke-opacity="0.46"/>',
-    '    <line x1="600" y1="0" x2="0" y2="120" stroke-width="1.8" stroke-opacity="0.38"/>',
-    '    <line x1="600" y1="0" x2="1200" y2="120" stroke-width="1.8" stroke-opacity="0.38"/>',
-    '    <!-- Concentric scalloped web rings -->',
-    '    <path d="M440 32 Q520 74 600 64 Q680 74 760 32" stroke-width="2.2" stroke-opacity="0.62"/>',
-    '    <path d="M310 62 Q455 154 600 138 Q745 154 890 62" stroke-width="2.3" stroke-opacity="0.6"/>',
-    '    <path d="M160 110 Q380 256 600 232 Q820 256 1040 110" stroke-width="2.4" stroke-opacity="0.56"/>',
-    '    <path d="M20 190 Q310 388 600 356 Q890 388 1180 190" stroke-width="2.5" stroke-opacity="0.52"/>',
-    '    <path d="M0 340 Q300 546 600 510 Q900 546 1200 340" stroke-width="2.6" stroke-opacity="0.46"/>',
+    '    <line x1="600" y1="0" x2="600" y2="450" stroke-width="2.4" stroke-opacity="0.72"/>',
+    '    <line x1="600" y1="0" x2="455" y2="450" stroke-width="2.2" stroke-opacity="0.62"/>',
+    '    <line x1="600" y1="0" x2="745" y2="450" stroke-width="2.2" stroke-opacity="0.62"/>',
+    '    <line x1="600" y1="0" x2="268" y2="450" stroke-width="2" stroke-opacity="0.54"/>',
+    '    <line x1="600" y1="0" x2="932" y2="450" stroke-width="2" stroke-opacity="0.54"/>',
+    '    <line x1="600" y1="0" x2="0" y2="360" stroke-width="1.8" stroke-opacity="0.46"/>',
+    '    <line x1="600" y1="0" x2="1200" y2="360" stroke-width="1.8" stroke-opacity="0.46"/>',
+    '    <line x1="600" y1="0" x2="0" y2="120" stroke-width="1.6" stroke-opacity="0.38"/>',
+    '    <line x1="600" y1="0" x2="1200" y2="120" stroke-width="1.6" stroke-opacity="0.38"/>',
+    '    <path d="M440 32 Q520 74 600 64 Q680 74 760 32" stroke-width="2.0" stroke-opacity="0.62"/>',
+    '    <path d="M310 62 Q455 154 600 138 Q745 154 890 62" stroke-width="2.1" stroke-opacity="0.58"/>',
+    '    <path d="M160 110 Q380 256 600 232 Q820 256 1040 110" stroke-width="2.2" stroke-opacity="0.54"/>',
+    '    <path d="M20 190 Q310 388 600 356 Q890 388 1180 190" stroke-width="2.2" stroke-opacity="0.48"/>',
+    '  </g>',
+    '</svg>'
+  ].join('');
+
+  // Full-viewport faint espresso/bronze continuation web extending through the lower half (450..900)
+  var LOWER_WEB_SVG = [
+    '<svg viewBox="0 0 1200 900" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+    '  <g stroke="#3b3022" stroke-linecap="round">',
+    '    <line x1="600" y1="450" x2="600" y2="900" stroke-width="2.0" stroke-opacity="0.22"/>',
+    '    <line x1="455" y1="450" x2="310" y2="900" stroke-width="1.8" stroke-opacity="0.20"/>',
+    '    <line x1="745" y1="450" x2="890" y2="900" stroke-width="1.8" stroke-opacity="0.20"/>',
+    '    <line x1="268" y1="450" x2="0" y2="812" stroke-width="1.8" stroke-opacity="0.18"/>',
+    '    <line x1="932" y1="450" x2="1200" y2="812" stroke-width="1.8" stroke-opacity="0.18"/>',
+    '    <path d="M0 390 Q300 580 600 544 Q900 580 1200 390" stroke-width="1.9" stroke-opacity="0.20"/>',
+    '    <path d="M0 530 Q300 740 600 698 Q900 740 1200 530" stroke-width="1.8" stroke-opacity="0.16"/>',
+    '    <path d="M60 720 Q330 880 600 842 Q870 880 1140 720" stroke-width="1.6" stroke-opacity="0.12"/>',
     '  </g>',
     '</svg>'
   ].join('');
 
   var SPIDER_SVG = [
     '<svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Original geometric white spider dropping on a web strand">',
-    '  <!-- 8 sharp geometric alabaster legs -->',
     '  <g stroke="#faf9f5" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">',
     '    <path d="M68 62 L44 36 L52 14"/><path d="M92 62 L116 36 L108 14"/>',
     '    <path d="M64 74 L30 62 L16 42"/><path d="M96 74 L130 62 L144 42"/>',
     '    <path d="M64 88 L32 104 L26 142"/><path d="M96 88 L128 104 L134 142"/>',
     '    <path d="M70 98 L50 128 L54 166"/><path d="M90 98 L110 128 L106 166"/>',
     '  </g>',
-    '  <!-- Faceted alabaster abdomen & cephalothorax with subtle ink outline -->',
     '  <ellipse cx="80" cy="64" rx="18" ry="22" fill="#faf9f5" stroke="#1a1916" stroke-width="2.4"/>',
     '  <circle cx="80" cy="94" r="13" fill="#faf9f5" stroke="#1a1916" stroke-width="2.4"/>',
     '  <path d="M80 54 L85 64 L80 74 L75 64 Z" fill="#1a1916"/>',
@@ -81,20 +92,25 @@
   overlay.className = 'mn-intro';
   overlay.setAttribute('aria-label', 'Intro animation');
   overlay.innerHTML = [
-    '<div class="mn-intro-radial" id="mn-intro-radial">' + RADIAL_WEB_SVG + '</div>',
-    '<svg class="mn-intro-strand" aria-hidden="true">',
-    '  <line id="mn-web-strand" stroke="#faf9f5" stroke-width="2.4" stroke-linecap="round"/>',
-    '  <circle id="mn-web-dot" r="3.5" fill="#9a7a50"/>',
-    '</svg>',
-    '<div class="mn-intro-spider" id="mn-intro-spider">' + SPIDER_SVG + '</div>',
-    '<div class="mn-intro-wordmark" aria-hidden="true">',
-    '  <span class="mn-intro-name">It’s Muhammad <em>Nouman</em></span>',
-    '</div>',
-    '<button type="button" class="mn-intro-skip" id="mn-intro-skip" aria-label="Skip intro animation">Skip</button>'
+    '<div class="mn-intro-lower-web" id="mn-intro-lower-web">' + LOWER_WEB_SVG + '</div>',
+    '<div class="mn-intro-panel" id="mn-intro-panel">',
+    '  <div class="mn-intro-radial" id="mn-intro-radial">' + TOP_WEB_SVG + '</div>',
+    '  <svg class="mn-intro-strand" aria-hidden="true">',
+    '    <line id="mn-web-strand" stroke="#faf9f5" stroke-width="2.2" stroke-linecap="round"/>',
+    '    <circle id="mn-web-dot" r="3" fill="#9a7a50"/>',
+    '  </svg>',
+    '  <div class="mn-intro-spider" id="mn-intro-spider">' + SPIDER_SVG + '</div>',
+    '  <div class="mn-intro-wordmark" aria-hidden="true">',
+    '    <span class="mn-intro-name">It’s Muhammad <em>Nouman</em></span>',
+    '  </div>',
+    '  <button type="button" class="mn-intro-skip" id="mn-intro-skip" aria-label="Skip intro animation">Skip</button>',
+    '</div>'
   ].join('');
 
   document.body.appendChild(overlay);
 
+  var panelEl = document.getElementById('mn-intro-panel');
+  var lowerWebEl = document.getElementById('mn-intro-lower-web');
   var radialEl = document.getElementById('mn-intro-radial');
   var spiderEl = document.getElementById('mn-intro-spider');
   var strandEl = document.getElementById('mn-web-strand');
@@ -123,25 +139,26 @@
     var t = clamp01(p);
     var ms = t * DURATION_MS;
     var vw = Math.max(320, window.innerWidth);
-    var vh = Math.max(480, window.innerHeight);
+    var panelH = panelEl.offsetHeight || Math.round(window.innerHeight * 0.5);
 
-    // 0-350ms: radial web expands quickly; 1260-1500ms: fades out cleanly
     var radIn = easeOutCubic(clamp01(ms / 350));
     var fadeOut = ms > 1260 ? 1 - clamp01((ms - 1260) / 240) : 1;
+    var scaleWeb = lerp(0.9, 1.03, easeOutCubic(clamp01(ms / 900))).toFixed(3);
 
     radialEl.style.opacity = (radIn * fadeOut).toFixed(3);
-    radialEl.style.transform = 'scale(' + lerp(0.88, 1.03, easeOutCubic(clamp01(ms / 900))).toFixed(3) + ')';
+    radialEl.style.transform = 'scale(' + scaleWeb + ')';
+    lowerWebEl.style.opacity = (radIn * fadeOut).toFixed(3);
+    lowerWebEl.style.transform = 'scale(' + scaleWeb + ')';
 
-    // 150-750ms: fast spider drop with tiny settle bounce (no slow sway)
     var dropRaw = clamp01((ms - 150) / 600);
     var dropEase = easeOutCubic(dropRaw);
     var settleT = clamp01((ms - 750) / 220);
-    var bounce = (ms >= 750 && ms <= 970) ? Math.sin(settleT * Math.PI) * 7 : 0;
+    var bounce = (ms >= 750 && ms <= 970) ? Math.sin(settleT * Math.PI) * 5 : 0;
 
-    var spW = spiderEl.offsetWidth || (vw <= 640 ? 92 : 120);
+    var spW = spiderEl.offsetWidth || (vw <= 640 ? 62 : 82);
     var spH = spW * (180 / 160);
     var sx = vw * 0.5 - spW * 0.5;
-    var targetY = vw <= 640 ? vh * 0.32 : vh * 0.28;
+    var targetY = vw <= 640 ? panelH * 0.24 : panelH * 0.28;
     var sy = lerp(-spH * 0.65, targetY, dropEase) + bounce;
     var scale = lerp(0.84, 1.0, dropEase);
 
@@ -174,7 +191,6 @@
       failsafe = null;
     }
     window.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('pointerdown', onPointerDismiss);
     document.removeEventListener('visibilitychange', onVisibility);
 
     if (immediate) {
@@ -221,10 +237,10 @@
     if (e.key === 'Escape') finish(true);
   }
 
-  function onPointerDismiss(e) {
+  panelEl.addEventListener('pointerdown', function (e) {
     if (e.target && e.target.id === 'mn-intro-skip') return;
     finish(false);
-  }
+  }, { passive: true });
 
   var skipBtn = document.getElementById('mn-intro-skip');
   if (skipBtn) {
@@ -235,7 +251,6 @@
   }
 
   window.addEventListener('keydown', onKeyDown);
-  window.addEventListener('pointerdown', onPointerDismiss, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
 
   failsafe = setTimeout(function () {
