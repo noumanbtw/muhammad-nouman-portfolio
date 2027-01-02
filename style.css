@@ -44,21 +44,54 @@ body.db-body {
   outline-offset: 2px;
 }
 
-.db-topstrip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 8px clamp(16px, 4vw, 48px);
+.db-topticker {
+  overflow: hidden;
   background: var(--db-ink);
   color: var(--db-paper);
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(244, 240, 230, 0.14);
+}
+.db-topticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: db-topticker-scroll 38s linear infinite;
+}
+.db-topticker:focus-within .db-topticker-track {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .db-topticker:hover .db-topticker-track {
+    animation-play-state: paused;
+  }
+}
+.db-topticker-group {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 11px;
+  white-space: nowrap;
   font-family: "Source Code Pro", monospace;
   font-size: 11px;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
 }
-.db-topstrip a { color: #f6b3a7; text-decoration: none; }
-.db-topstrip a:hover, .db-topstrip a:focus-visible { text-decoration: underline; outline: none; }
+.db-topticker-group b { color: var(--db-accent); font-weight: 700; }
+.db-topticker-group a {
+  color: #f6b3a7;
+  text-decoration: none;
+}
+.db-topticker-group a:hover,
+.db-topticker-group a:focus-visible {
+  text-decoration: underline;
+  outline: 2px solid var(--db-accent);
+  outline-offset: 2px;
+}
+@keyframes db-topticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
 .db-header {
   border-bottom: 2px solid var(--db-ink);
@@ -600,7 +633,10 @@ body.db-body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .db-marquee-track { animation: none !important; }
+  .db-topticker-track, .db-marquee-track { animation: none !important; transform: none !important; }
+  .db-topticker-track { width: auto; justify-content: center; }
+  .db-topticker-group { flex-wrap: wrap; justify-content: center; white-space: normal; gap: 6px 14px; padding: 0 16px; }
+  .db-topticker-dup { display: none; }
   .db-kinetic-line { transform: none !important; }
   .db-btn, .db-clip-card, .db-shot { transition: none !important; }
 }
