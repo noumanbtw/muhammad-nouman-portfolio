@@ -16,4 +16,4 @@ Static portfolio website showcasing three free, ad-free, no-tracking Android app
 
 ## Deployment
 
-This repository contains pure static files (`index.html` at the root) with self-hosted open-license webfonts under `shared/fonts/` and zero build steps required. Ready for Netlify (publish directory: `.`, build command: none).
+This repository contains pure static files (`index.html` at the root) with self-hosted open-license webfonts under `shared/fonts/` and zero build steps required. Design: Obsidian Gold Orbit (Three.js gold core, orbit rings, particles, 3D phones). Ready for Netlify (publish directory: `.`, build command: none).

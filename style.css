@@ -1208,3 +1208,12 @@ main, footer, .site-header { position: relative; z-index: 2; }
 
 
 
+
+
+/* === Design 1 approved: Obsidian Gold Orbit (2027-01-02) === */
+:root { --bg: #070605; }
+body { background: #070605; color: #f3ead8; }
+.hero-eyebrow { display: inline-block; border: 1px solid rgba(212,175,55,.45); border-radius: 999px; padding: 7px 14px; color: #e9c766; letter-spacing: .22em; }
+.btn-lux { background: linear-gradient(135deg, #f0d27a, #b8860b); color: #171106; border-radius: 999px; }
+.btn-quiet { border-radius: 999px; border-color: rgba(212,175,55,.45); }
+.exhibition, .lux-section, .plinth { border-color: rgba(212,175,55,.28); }

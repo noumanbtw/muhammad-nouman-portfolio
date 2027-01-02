@@ -94,7 +94,7 @@
       renderer = new THREE.WebGLRenderer({
         canvas,
         alpha: true,
-        antialias: false,
+        antialias: true,
         powerPreference: 'low-power',
       });
     } catch {
@@ -157,6 +157,29 @@
     const dust = buildLayer(dustCount, 30, 22, 16, mobile ? 0.24 : 0.26, 0.85);
     const bokeh = buildLayer(bokehCount, 26, 18, 10, mobile ? 1.1 : 1.45, 0.2);
 
+    // === Design 1 (approved): Obsidian Gold Orbit — gold core + orbit rings ===
+    const orbit = new THREE.Group();
+    const orbitRings = [];
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.95, roughness: 0.22 });
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.85, mobile ? 32 : 48, mobile ? 32 : 48), goldMat);
+    orbit.add(core);
+    [0, 0.7, 1.4].forEach((r, i) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.45 + i * 0.28, 0.018, 12, mobile ? 90 : 140), goldMat);
+      ring.rotation.set(1.2 + r, r * 0.6, 0);
+      ring.userData.speed = 0.25 + i * 0.12;
+      orbit.add(ring); orbitRings.push(ring);
+    });
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const orbitKey = new THREE.PointLight(0xffe9a8, 220); orbitKey.position.set(4, 3, 4); scene.add(orbitKey);
+    const orbitFill = new THREE.PointLight(0xffffff, 90); orbitFill.position.set(-4, -2, 3); scene.add(orbitFill);
+    function placeOrbit() {
+      const m = window.innerWidth < 760;
+      orbit.position.set(m ? 2.9 : 7.2, m ? 5.4 : 4.2, -0.6);
+      orbit.scale.setScalar(m ? 1.55 : 2.1);
+    }
+    placeOrbit(); scene.add(orbit);
+    canvas.dataset.design = 'obsidian-gold-orbit';
+
     let px = 0, py = 0, tpx = 0, tpy = 0, scrollRatio = 0;
     if (finePointer() && !prefersReduced()) {
       window.addEventListener('pointermove', (e) => {
@@ -179,6 +202,7 @@
         camera.updateProjectionMatrix();
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile() ? 1.5 : 2));
         renderer.setSize(w, h, false);
+        placeOrbit();
         if (prefersReduced()) renderer.render(scene, camera);
       }, 150);
     }, { passive: true });
@@ -219,6 +243,13 @@
         layer.material.opacity = baseOpacity + Math.sin(elapsed * 0.9) * 0.06;
       }
       dust.rotation.y = elapsed * 0.015;
+      orbitRings.forEach((ring, i) => {
+        ring.rotation.y = elapsed * ring.userData.speed;
+        ring.rotation.x = Math.sin(elapsed * 0.6 + i) * 0.35 + 1.2;
+        ring.position.y = Math.sin(elapsed * 1.1 + i * 1.7) * 0.14;
+      });
+      core.rotation.y = elapsed * 0.18;
+      orbit.position.y += Math.sin(elapsed * 0.8) * 0.0015;
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(tick);
     };
