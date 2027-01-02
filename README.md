@@ -1,19 +1,17 @@
-# Muhammad Nouman — Portfolio
+# Muhammad Nouman — Android App Developer Portfolio
 
-Static portfolio website showcasing three free, ad-free, no-tracking Android apps:
+Static portfolio website showcasing three free, ad-free, no-tracking Android apps by Muhammad Nouman:
 
-- **Caliber v11.4 — Creator, Media & Privacy Studio** — 84 quality tools (most offline) + smart parallel batch and whole-account video downloader
-  - Source: https://github.com/muhammadnoumanfb-create/caliber-app
-- **Pico** — 100% offline Glass UI AI chat powered by local `llama.cpp` and 20 verified GGUF presets
-- **ClipPulse v2.3** — Free online vertical clip studio powered by your own Gemini API key, with embedded yt-dlp link engine, smart face-tracking, and auto captions
-  - Source: https://github.com/muhammadnoumanfb-create/clippulse-app
+1. **Caliber v11.4** — Creator, Media & Privacy Studio with **84 quality tools** (most offline) and a smart parallel batch & whole-account video downloader (`yt-dlp` Nightly + `FFmpeg` + `aria2c` 16×). Source: https://github.com/muhammadnoumanfb-create/caliber-app
+2. **Pico** — 100% offline on-device `llama.cpp` AI chat inside a translucent Glass UI workspace with 20 verified GGUF presets and confirmation-first Agent Tools.
+3. **ClipPulse v2.3** — Free online vertical Clip Studio powered by your own Gemini API key with embedded `yt-dlp` link engine, face-tracking, and auto captions. Source: https://github.com/muhammadnoumanfb-create/clippulse-app
 
 ## Contact
 
-- GitHub: https://github.com/noumanbtw
-- Email: noumanbtw@gmail.com
+- Email: `noumanbtw@gmail.com`
 - WhatsApp: https://wa.me/923363745165
+- GitHub: https://github.com/noumanbtw
 
 ## Deployment
 
-This repository contains pure static files (`index.html` at the root) with self-hosted open-license webfonts under `shared/fonts/` and zero build steps required. Design: Obsidian Gold Orbit (Three.js gold core, orbit rings, particles, 3D phones). Ready for Netlify (publish directory: `.`, build command: none).
+This repository contains pure static files (`index.html` at the root) with self-hosted open-license webfonts under `shared/fonts/` and zero build steps required. Design: **Design B — Editorial Kinetic** (light alabaster broadsheet, oversized kinetic serif headlines, vermilion ink, dual-direction marquee, scroll-shifted display lines, hairline column spreads, zero WebGL/canvas). Ready for Netlify (publish directory: `.`, build command: none) and Cloud Run static serving.

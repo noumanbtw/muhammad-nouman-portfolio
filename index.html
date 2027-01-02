@@ -1,248 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>It's Muhammad Nouman — Android App Developer</title>
-  <meta name="description" content="Android app developer behind Caliber (84 quality tools + parallel batch and whole-account downloader), Pico (offline Glass UI AI), and ClipPulse (free online video studio with your own Gemini API key).">
-  <meta name="theme-color" content="#090807">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Nouman — Android App Developer</title>
+  <meta name="description" content="Android app developer behind Caliber v11.4 (84 quality tools + parallel batch and whole-account downloader), Pico (offline Glass UI AI), and ClipPulse v2.3 (free online video studio with your own Gemini API key).">
+  <meta name="theme-color" content="#f4f0e6">
   <!-- Bump ?v= on every deploy so returning browsers never serve stale CSS/JS -->
-  <link rel="icon" type="image/png" href="assets/icon-caliber.png?v=20270102-3">
-  <link rel="preload" href="shared/fonts/HomemadeApple.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="icon" type="image/png" href="assets/icon-caliber.png?v=20270102-4">
+  <link rel="preload" href="shared/fonts/SourceSerif4-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="shared/fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="shared/fonts/fonts.css?v=20270102-3">
-  <link rel="stylesheet" href="shared/extras.css?v=20270102-3">
-  <link rel="stylesheet" href="style.css?v=20270102-3">
-  <script src="shared/content.js?v=20270102-3" defer></script>
-  <script src="shared/extras.js?v=20270102-3" defer></script>
-  <script src="shared/motion.js?v=20270102-3" defer></script>
-  <script src="shared/scene3d.js?v=20270102-3" defer></script>
-  <script src="app.js?v=20270102-3" defer></script>
+  <link rel="stylesheet" href="shared/fonts/fonts.css?v=20270102-4">
+  <link rel="stylesheet" href="style.css?v=20270102-4">
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <canvas id="gold-particles-canvas" class="gold-bg-canvas" aria-hidden="true"></canvas>
-  <div class="progress-rail"><div class="progress-fill" data-scroll-progress></div></div>
+<body class="db-body">
+  <a class="db-skip" href="#db-main">Skip to content</a>
 
-  <header class="site-header" id="top">
-    <div class="container nav-inner">
-      <a class="brand" href="#top">M. Nouman</a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#caliber" data-spy="caliber">Caliber</a>
-        <a href="#pico" data-spy="pico">Pico</a>
-        <a href="#clippulse" data-spy="clippulse">ClipPulse</a>
-        <a href="#skills" data-spy="skills">Practice</a>
-        <a href="#about" data-spy="about">About</a>
-        <a href="#faq" data-spy="faq">Notes</a>
-      </nav>
-      <div class="nav-right">
-        <a class="nav-gh" href="https://github.com/noumanbtw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu"><span></span><span></span></button>
+  <div class="db-topstrip">
+    <span>ISSUE 03 · ANDROID PORTFOLIO EDITION</span>
+    <span>ZERO ADS · ZERO TRACKERS · DIRECT FREE APKS</span>
+    <a href="https://github.com/noumanbtw" target="_blank" rel="noopener noreferrer">github.com/noumanbtw ↗</a>
+  </div>
+
+  <header class="db-header" id="top">
+    <div class="db-masthead">
+      <div class="db-mast-meta">
+        <span>NO. 01 CALIBER v11.4</span>
+        <span>NO. 02 PICO OFFLINE AI</span>
+        <span>NO. 03 CLIPPULSE v2.3</span>
       </div>
-    </div>
-    <div id="mobile-menu" class="mobile-menu" hidden>
-      <a href="#caliber">I. Caliber (84 Quality Tools)</a>
-      <a href="#pico">II. Pico (Glass AI)</a>
-      <a href="#clippulse">III. ClipPulse (Online)</a>
-      <a href="#skills">Skills &amp; Process</a>
-      <a href="#about">About Me</a>
-      <a href="#faq">FAQ</a>
-      <a href="#downloads">Downloads</a>
-      <a href="https://github.com/noumanbtw" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <h1 class="db-title">It’s Muhammad <em>Nouman</em></h1>
+      <nav class="db-nav" aria-label="Primary navigation">
+        <a href="#db-app-0">01 Caliber</a>
+        <a href="#db-app-1">02 Pico</a>
+        <a href="#db-app-2">03 ClipPulse</a>
+        <a href="#db-about">About</a>
+        <a href="#db-skills">Skills</a>
+        <a href="#db-process">Process</a>
+        <a href="#db-faq">FAQ</a>
+        <a href="#db-downloads">APK Index</a>
+      </nav>
     </div>
   </header>
 
-  <main id="main">
-    <!-- OBSIDIAN & GOLD GALLERY HERO WITH THREE.JS PARTICLES & 3D PHONE SHOWCASE -->
-    <section class="hero" data-observe-anim>
-      <div class="hero-aura" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <p class="eyebrow hero-eyebrow">Android App Developer · Free Direct APKs</p>
-        <h1 class="hero-title" data-split="words"><span class="ht-pre">It's</span> Muhammad <em>Nouman</em></h1>
-        <div class="hairline-sep" aria-hidden="true"></div>
-        <p class="hero-lead hero-rise" style="--sd:1">
-          Quiet, fast, and free Android software — zero ads, zero tracking. Caliber pairs 84 quality tools with a parallel batch and whole-account video downloader, Pico runs offline AI inside a sleek Glass UI, and ClipPulse runs online with your own Gemini API key.
-        </p>
-
-        <div class="hero-actions hero-rise" style="--sd:2">
-          <a class="btn-lux" href="#downloads" data-magnetic="0.18"><span>Explore Releases</span></a>
-          <a class="btn-quiet" href="https://github.com/noumanbtw" target="_blank" rel="noopener noreferrer" data-magnetic="0.14">GitHub / noumanbtw ↗</a>
+  <main id="db-main">
+    <section class="db-lead-grid">
+      <div class="db-lead-left">
+        <p class="db-kicker">FRONT PAGE · INDEPENDENT ANDROID BUILDER</p>
+        <p class="db-deck" id="db-pitch"></p>
+        <div class="db-lead-actions">
+          <a class="db-btn db-btn-ink" href="#db-app-0">Explore Caliber v11.4</a>
+          <a class="db-btn db-btn-rule" href="#db-downloads">Jump to APK Index</a>
         </div>
-
-        <!-- 3D Phone Showcase (Three.js WebGL with seamless CSS 3D fallback) -->
-        <div class="hero-3d-stage" id="hero-3d-stage" aria-label="Interactive 3D showcase of Caliber, Pico, and ClipPulse Android apps">
-          <canvas id="hero-3d-phones" class="hero-3d-canvas" aria-hidden="true"></canvas>
-          <div class="css3d-rig" aria-hidden="false">
-            <a href="#pico" class="css3d-phone is-left" aria-label="Explore Pico app">
-              <div class="css3d-shell">
-                <img src="assets/pico-glass-chat.jpg" alt="Pico Glass UI offline AI chat screenshot" width="720" height="1467" loading="eager">
-                <div class="css3d-glare" aria-hidden="true"></div>
-              </div>
-              <span class="css3d-tag">II · Pico</span>
-            </a>
-            <a href="#caliber" class="css3d-phone is-center" aria-label="Explore Caliber flagship app">
-              <div class="css3d-shell">
-                <img src="assets/caliber-shot-home.jpg" alt="Caliber 84 quality tools home screen screenshot" width="720" height="1448" loading="eager">
-                <div class="css3d-glare" aria-hidden="true"></div>
-              </div>
-              <span class="css3d-tag">I · Caliber</span>
-            </a>
-            <a href="#clippulse" class="css3d-phone is-right" aria-label="Explore ClipPulse app">
-              <div class="css3d-shell">
-                <img src="assets/clippulse-studio.jpg" alt="ClipPulse online video studio screenshot" width="640" height="1294" loading="eager">
-                <div class="css3d-glare" aria-hidden="true"></div>
-              </div>
-              <span class="css3d-tag">III · ClipPulse</span>
-            </a>
-          </div>
-          <p class="hero-3d-hint" aria-hidden="true">Move or drag to tilt · Tap an app to explore</p>
+      </div>
+      <div class="db-lead-right">
+        <div class="db-stats" id="db-stats"></div>
+        <div class="db-hero-strip">
+          <button type="button" class="db-clip-card" data-jump="#db-app-0" aria-label="Jump to Caliber v11.4 spread">
+            <img src="assets/caliber-shot-home.jpg?v=20270102-4" alt="Caliber v11.4 home studio screenshot showing 84 quality tools" width="720" height="1451" loading="eager">
+            <span>01 · Caliber v11.4</span>
+          </button>
+          <button type="button" class="db-clip-card" data-jump="#db-app-1" aria-label="Jump to Pico spread">
+            <img src="assets/pico-glass-chat.jpg?v=20270102-4" alt="Pico Glass UI offline AI screenshot" width="720" height="1467" loading="eager">
+            <span>02 · Pico AI</span>
+          </button>
+          <button type="button" class="db-clip-card" data-jump="#db-app-2" aria-label="Jump to ClipPulse v2.3 spread">
+            <img src="assets/clippulse-studio.jpg?v=20270102-4" alt="ClipPulse v2.3 studio screenshot" width="640" height="1294" loading="eager">
+            <span>03 · ClipPulse v2.3</span>
+          </button>
         </div>
-
-        <div class="pedestal-icons">
-          <a href="#caliber" class="ped-icon is-flagship" style="--sd:0">
-            <img src="assets/icon-caliber.png" alt="Caliber app icon" width="58" height="58">
-            <span>I · Caliber</span>
-          </a>
-          <a href="#pico" class="ped-icon" style="--sd:1">
-            <img src="assets/icon-pico.png" alt="Pico app icon" width="58" height="58">
-            <span>II · Pico</span>
-          </a>
-          <a href="#clippulse" class="ped-icon" style="--sd:2">
-            <img src="assets/icon-clippulse.png" alt="ClipPulse app icon" width="58" height="58">
-            <span>III · ClipPulse</span>
-          </a>
-        </div>
-
-        <div class="lux-stats" id="hero-stats"></div>
       </div>
     </section>
 
-    <!-- WHISPER MARQUEE -->
-    <div class="lux-marquee" data-marquee data-marquee-dir="-1" data-marquee-speed="0.85" aria-label="Studio highlights">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>Caliber v11.4 Creator, Media &amp; Privacy Studio · Parallel Batch &amp; Account Downloader</span><i>·</i><span>84 Quality Tools</span><i>·</i><span>yt-dlp Nightly · aria2c 16× Turbo</span><i>·</i><span>Pico · Glass UI Offline AI</span><i>·</i><span>ClipPulse v2.3 · Online BYO Gemini Key</span><i>·</i><span>Zero Ads · Zero Tracking</span><i>·</i>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span>Caliber v11.4 Creator, Media &amp; Privacy Studio · Parallel Batch &amp; Account Downloader</span><i>·</i><span>84 Quality Tools</span><i>·</i><span>yt-dlp Nightly · aria2c 16× Turbo</span><i>·</i><span>Pico · Glass UI Offline AI</span><i>·</i><span>ClipPulse v2.3 · Online BYO Gemini Key</span><i>·</i><span>Zero Ads · Zero Tracking</span><i>·</i>
-        </div>
+    <div class="db-marquee" aria-hidden="true">
+      <div class="db-marquee-track">
+        <span>CALIBER v11.4 — 84 QUALITY TOOLS</span><b>/</b>
+        <span>PARALLEL BATCH DOWNLOADER</span><b>/</b>
+        <span>PICO — 100% OFFLINE AI</span><b>/</b>
+        <span>CLIPPULSE v2.3 — ONLINE BYO GEMINI</span><b>/</b>
+        <span>ZERO ADS · ZERO TRACKERS</span><b>/</b>
+        <span>CALIBER v11.4 — 84 QUALITY TOOLS</span><b>/</b>
+        <span>PARALLEL BATCH DOWNLOADER</span><b>/</b>
+        <span>PICO — 100% OFFLINE AI</span><b>/</b>
+        <span>CLIPPULSE v2.3 — ONLINE BYO GEMINI</span><b>/</b>
+        <span>ZERO ADS · ZERO TRACKERS</span><b>/</b>
       </div>
     </div>
 
-    <!-- EXHIBITION PLINTHS (CALIBER / PICO / CLIPPULSE) -->
-    <div id="exhibitions"></div>
-
-    <!-- PRACTICE (SKILLS & PROCESS) -->
-    <section class="lux-section stone" id="skills">
-      <div class="container">
-        <div class="lux-head" data-reveal>
-          <p class="eyebrow">Skills</p>
-          <h2 class="lux-title">Discipline &amp; <em>Craft</em></h2>
-        </div>
-        <div class="lux-ledger" id="skills-ledger"></div>
-
-        <div id="process" class="proc-wrap">
-          <div class="lux-head" data-reveal>
-            <p class="eyebrow">Process</p>
-            <h2 class="lux-title-sm">From idea to signed <em>APK.</em></h2>
-          </div>
-          <div class="proc-rail"><div class="proc-fill" data-process-rail></div></div>
-          <div class="lux-proc" id="process-list"></div>
-        </div>
-      </div>
+    <section class="db-kinetic-band" aria-hidden="true">
+      <div class="db-kinetic-line" data-dir="1">84 TOOLS · TENS AT ONCE · WHOLE ACCOUNT ·</div>
+      <div class="db-kinetic-line db-outline" data-dir="-1">OFFLINE AI · GLASS UI · ZERO TRACKERS ·</div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="lux-section" id="about">
-      <div class="container about-grid">
-        <div class="about-monogram" data-reveal>
-          <span>MN</span>
-          <p>Independent · Android</p>
-        </div>
-        <div data-reveal>
-          <p class="eyebrow">About</p>
-          <h2 class="lux-title-sm">Measured, <em>no-tracking</em> software for everyday phones.</h2>
-          <p class="body-p">Created by <strong>Muhammad Nouman</strong>, independent Android developer. Caliber pairs a parallel batch and whole-account video downloader (with SponsorBlock and auto updates) alongside 84 quality tools, most offline, and Pico runs Glass UI AI locally on-device.</p>
-          <p class="body-p">ClipPulse runs online with your own Gemini API key — completely free, zero ads, zero login.</p>
-          <div data-mn-about-extras></div>
-        </div>
-      </div>
-    </section>
+    <div id="db-apps"></div>
 
-    <!-- SECOND COUNTER-DIRECTION TICKER -->
-    <div class="lux-marquee lux-marquee-rev" data-marquee data-marquee-dir="1" data-marquee-speed="0.65" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>I · Caliber v11.4 — Download Tens at Once</span><i>·</i><span>Whole Account in One Shot</span><i>·</i><span>II · Pico — 20 Offline GGUF Presets</span><i>·</i><span>III · ClipPulse v2.3 — Free BYO Gemini Studio</span><i>·</i><span>Direct Signed APKs</span><i>·</i>
-        </div>
-        <div class="marquee-group">
-          <span>I · Caliber v11.4 — Download Tens at Once</span><i>·</i><span>Whole Account in One Shot</span><i>·</i><span>II · Pico — 20 Offline GGUF Presets</span><i>·</i><span>III · ClipPulse v2.3 — Free BYO Gemini Studio</span><i>·</i><span>Direct Signed APKs</span><i>·</i>
-        </div>
+    <div class="db-marquee db-marquee-alt" aria-hidden="true">
+      <div class="db-marquee-track">
+        <span>CREATOR, MEDIA &amp; PRIVACY STUDIO</span><b>·</b>
+        <span>20 VERIFIED GGUF PRESETS</span><b>·</b>
+        <span>AUTO CAPTIONS &amp; AUDIO PRO</span><b>·</b>
+        <span>DIRECT SIGNED APKS</span><b>·</b>
+        <span>CREATOR, MEDIA &amp; PRIVACY STUDIO</span><b>·</b>
+        <span>20 VERIFIED GGUF PRESETS</span><b>·</b>
+        <span>AUTO CAPTIONS &amp; AUDIO PRO</span><b>·</b>
+        <span>DIRECT SIGNED APKS</span><b>·</b>
       </div>
     </div>
 
-    <!-- FAQ -->
-    <section class="lux-section stone" id="faq">
-      <div class="container faq-layout">
-        <div data-reveal>
-          <p class="eyebrow">Notes</p>
-          <h2 class="lux-title-sm">Questions &amp; <em>Answers</em></h2>
-        </div>
-        <div class="faq-list" id="faq-list"></div>
+    <section id="db-about" class="db-section">
+      <div class="db-section-head">
+        <span class="db-kicker">SECTION 04 · PROFILE &amp; DISCIPLINES</span>
+        <h2 class="db-h2" id="db-about-heading"></h2>
       </div>
+      <div class="db-cols-2">
+        <div>
+          <p class="db-dropcap" id="db-about-intro"></p>
+          <p class="db-para" id="db-about-detail"></p>
+        </div>
+        <div class="db-pillar-list" id="db-pillars"></div>
+      </div>
+      <div class="db-cols-3" id="db-skills"></div>
     </section>
 
-    <!-- DOWNLOADS -->
-    <section class="lux-section" id="downloads">
-      <div class="container">
-        <div class="lux-head" data-reveal>
-          <p class="eyebrow">Editions</p>
-          <h2 class="lux-title">Direct <em>Downloads</em></h2>
-        </div>
-        <div class="dl-list" id="dl-list"></div>
+    <section id="db-process" class="db-section db-tinted">
+      <div class="db-section-head">
+        <span class="db-kicker">SECTION 05 · WORKFLOW &amp; FAQ</span>
+        <h2 class="db-h2">From annoyance to direct APK</h2>
       </div>
+      <div class="db-cols-4" id="db-process-grid"></div>
+      <div class="db-faq" id="db-faq"></div>
     </section>
 
-    <!-- CTA -->
-    <section class="lux-section stone cta-lux">
-      <div class="container" data-reveal>
-        <p class="eyebrow">Contact · Email · WhatsApp · GitHub</p>
-        <h2 class="cta-title">Free Android software<br>crafted with <em>restraint.</em></h2>
-        <div class="cta-actions">
-          <a class="btn-lux" href="https://github.com/noumanbtw" target="_blank" rel="noopener noreferrer" data-magnetic="0.18"><span>github.com/noumanbtw ↗</span></a>
-          <a class="btn-quiet" href="#downloads" data-magnetic="0.14">View Releases ↑</a>
-        </div>
+    <section id="db-downloads" class="db-section">
+      <div class="db-section-head">
+        <span class="db-kicker">SECTION 06 · DIRECT APK COUPONS</span>
+        <h2 class="db-h2">Download Index</h2>
       </div>
+      <div class="db-dl-list" id="db-dl-list"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <span>© 2026 Muhammad Nouman</span>
-      <div class="footer-links">
-        <a href="mailto:noumanbtw@gmail.com">noumanbtw@gmail.com</a>
-        <a href="https://wa.me/923363745165" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-        <a href="https://github.com/noumanbtw" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
-        <a href="https://github.com/muhammadnoumanfb-create/caliber-app" target="_blank" rel="noopener">Caliber GitHub ↗</a>
-        <a href="https://github.com/muhammadnoumanfb-create/clippulse-app" target="_blank" rel="noopener">ClipPulse GitHub ↗</a>
-        <a href="#top">Back to top ↑</a>
+  <footer class="db-footer" id="db-contact">
+    <div class="db-footer-row">
+      <div>
+        <span class="db-sig">Muhammad Nouman</span>
+        <p class="db-para">© 2026 Muhammad Nouman · Free Android apps · Zero ads · Zero tracking SDKs.</p>
       </div>
+      <div class="db-footer-links" id="db-footer-links"></div>
+    </div>
+    <div class="db-footer-bar">
+      <span>Editorial Kinetic · Caliber v11.4 (84 quality tools) → Pico → ClipPulse v2.3</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <div id="mk-lightbox" class="mk-lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <div class="mk-lb-bg" data-lb-close></div>
-    <div class="mk-lb-box">
-      <button type="button" class="mk-lb-close" data-lb-close aria-label="Close">×</button>
-      <button type="button" class="mk-lb-nav mk-lb-prev" aria-label="Previous">‹</button>
-      <button type="button" class="mk-lb-nav mk-lb-next" aria-label="Next">›</button>
-      <img class="mk-lb-img" src="https://raw.githubusercontent.com/muhammadnoumanfb-create/caliber-app/ce62af18c347a7968998eedfe606b6a5d00b11d5/screenshots/home_studio.png" alt="">
-      <div class="mk-lb-meta">
-        <span class="mk-lb-idx eyebrow">1 / 1</span>
-        <h3 class="mk-lb-title"></h3>
-        <p class="mk-lb-cap"></p>
-      </div>
-    </div>
+  <div id="db-lightbox" class="db-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Screenshot preview">
+    <div class="db-lb-backdrop" data-lb-close="1"></div>
+    <figure class="db-lb-panel">
+      <button type="button" class="db-lb-close" data-lb-close="1" aria-label="Close screenshot preview">&times;</button>
+      <button type="button" class="db-lb-nav db-lb-prev" id="db-lb-prev" aria-label="Previous screenshot">‹</button>
+      <button type="button" class="db-lb-nav db-lb-next" id="db-lb-next" aria-label="Next screenshot">›</button>
+      <img class="db-lb-img" id="db-lb-img" src="assets/caliber-shot-home.jpg?v=20270102-4" alt="Caliber v11.4 home studio screenshot">
+      <figcaption class="db-lb-cap">
+        <span class="db-lb-idx" id="db-lb-idx">1 / 1</span>
+        <strong class="db-lb-title" id="db-lb-title"></strong>
+        <span class="db-lb-desc" id="db-lb-desc"></span>
+      </figcaption>
+    </figure>
   </div>
+
+  <script src="shared/content.js?v=20270102-4" defer></script>
+  <script src="app.js?v=20270102-4" defer></script>
 </body>
 </html>
